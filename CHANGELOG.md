@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.1](https://github.com/dougyouch/stripe-apiroute/compare/v0.4.0...v0.4.1) (2026-12-15)
+
+### Fixes
+
+- fix(codegen): regenerate clients with apiroute 2.10.1 (7b4621d)
+
 ## [0.4.0](https://github.com/dougyouch/stripe-apiroute/compare/v0.3.1...v0.4.0) (2026-11-23)
 
 ### Features
