@@ -32,7 +32,7 @@ class TestHelpersIssuingCardsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Deliver a testmode card"""
+        """Deliver a card in a sandbox"""
         ...
 
     @route(
@@ -47,7 +47,7 @@ class TestHelpersIssuingCardsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Fail a testmode card"""
+        """Fail a card in a sandbox"""
         ...
 
     @route(
@@ -62,7 +62,7 @@ class TestHelpersIssuingCardsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Return a testmode card"""
+        """Return a card in a sandbox"""
         ...
 
     @route(
@@ -77,7 +77,7 @@ class TestHelpersIssuingCardsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Ship a testmode card"""
+        """Ship a card in a sandbox"""
         ...
 
     @route(
@@ -92,5 +92,5 @@ class TestHelpersIssuingCardsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Submit a testmode card"""
+        """Submit a card in a sandbox"""
         ...

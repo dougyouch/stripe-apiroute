@@ -49,8 +49,7 @@ class Invoiceitem(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # Amount (in the `currency` specified) of the invoice item. This should always be equal to
-    # `unit_amount * quantity`.
+    # Amount (in the `currency` specified) of the invoice item.
     amount: int
 
     # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in
@@ -90,8 +89,8 @@ class Invoiceitem(BaseModel):
     # satisfied for the item to be invoiced.
     invoicing_rules: list[InvoicingRule] | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

@@ -70,6 +70,7 @@ from .payment_method_twint import PaymentMethodTwint
 from .payment_method_upi import PaymentMethodUpi
 from .payment_method_us_bank_account import PaymentMethodUsBankAccount
 from .payment_method_wechat_pay import PaymentMethodWechatPay
+from .payment_method_wero import PaymentMethodWero
 from .payment_method_zip import PaymentMethodZip
 
 __all__ = ["ConfirmationTokensResourcePaymentMethodPreview"]
@@ -207,9 +208,11 @@ class ConfirmationTokensResourcePaymentMethodPreview(BaseModel):
         "upi",
         "us_bank_account",
         "wechat_pay",
+        "wero",
         "zip",
     ] = Field(alias="type")
     upi: PaymentMethodUpi | None = None
     us_bank_account: PaymentMethodUsBankAccount | None = None
     wechat_pay: PaymentMethodWechatPay | None = None
+    wero: PaymentMethodWero | None = None
     zip: PaymentMethodZip | None = None

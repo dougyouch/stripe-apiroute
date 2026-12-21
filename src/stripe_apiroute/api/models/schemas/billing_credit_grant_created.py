@@ -16,7 +16,7 @@ class BillingCreditGrantCreated(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # A credit grant is an API resource that documents the allocation of some billing credits to
-    # a customer. Related guide: [Billing
+    # A credit grant is an API resource that documents the allocation of billing credits to a
+    # customer you invoice for a metered subscription. Related guide: [Billing
     # credits](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)
     object: BillingCreditGrant

@@ -10,6 +10,10 @@ from apiroute import Section, lazy
 if TYPE_CHECKING:
     from .configurations.client import TerminalConfigurationsSection
     from .connection_tokens.client import TerminalConnectionTokensSection
+    from .deploy_plans.client import TerminalDeployPlansSection
+    from .device_asset_versions.client import TerminalDeviceAssetVersionsSection
+    from .device_assets.client import TerminalDeviceAssetsSection
+    from .device_deploy_groups.client import TerminalDeviceDeployGroupsSection
     from .locations.client import TerminalLocationsSection
     from .models.client import TerminalModels
     from .onboarding_links.client import TerminalOnboardingLinksSection
@@ -27,6 +31,18 @@ class TerminalSection(Section):
     )
     connection_tokens: TerminalConnectionTokensSection = lazy(
         ".connection_tokens.client", "TerminalConnectionTokensSection"
+    )
+    deploy_plans: TerminalDeployPlansSection = lazy(
+        ".deploy_plans.client", "TerminalDeployPlansSection"
+    )
+    device_asset_versions: TerminalDeviceAssetVersionsSection = lazy(
+        ".device_asset_versions.client", "TerminalDeviceAssetVersionsSection"
+    )
+    device_assets: TerminalDeviceAssetsSection = lazy(
+        ".device_assets.client", "TerminalDeviceAssetsSection"
+    )
+    device_deploy_groups: TerminalDeviceDeployGroupsSection = lazy(
+        ".device_deploy_groups.client", "TerminalDeviceDeployGroupsSection"
     )
     locations: TerminalLocationsSection = lazy(".locations.client", "TerminalLocationsSection")
     onboarding_links: TerminalOnboardingLinksSection = lazy(

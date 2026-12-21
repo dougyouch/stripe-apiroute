@@ -74,8 +74,8 @@ class PostTestHelpersIssuingAuthorizationsRequest(BaseModel):
     fuel: PostTestHelpersIssuingAuthorizationsRequestFuel | None = None
 
     # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations
-    # /approve#approve_issuing_authorization-amount) to control how much to hold for the
-    # authorization.
+    # /approve#approve_issuing_authorization-amount) to approve a lower amount than requested.
+    # You can't approve more than the requested amount, except for [fuel dispenser status
     is_amount_controllable: bool | None = None
 
     # The total amount to attempt to authorize. This amount is in the provided merchant
@@ -89,7 +89,8 @@ class PostTestHelpersIssuingAuthorizationsRequest(BaseModel):
     merchant_currency: str | None = None
 
     # Details about the seller (grocery store, e-commerce website, etc.) where the card
-    # authorization happened.
+    # authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only
+    # if `merchant_data.country` is `US` or `CA`, or they will be ignored.
     merchant_data: PostTestHelpersIssuingAuthorizationsRequestMerchantData | None = None
 
     # Details about the authorization, such as identifiers, set by the card network.

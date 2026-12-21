@@ -210,6 +210,9 @@ from .post_accounts_account_request_capabilities_us_bank_account_ach_payments im
 from .post_accounts_account_request_capabilities_us_bank_transfer_payments import (
     PostAccountsAccountRequestCapabilitiesUsBankTransferPayments,
 )
+from .post_accounts_account_request_capabilities_vipps_payments import (
+    PostAccountsAccountRequestCapabilitiesVippsPayments,
+)
 from .post_accounts_account_request_capabilities_wero_payments import (
     PostAccountsAccountRequestCapabilitiesWeroPayments,
 )
@@ -462,6 +465,9 @@ class PostAccountsAccountRequestCapabilities(BaseModel):
     us_bank_transfer_payments: (
         PostAccountsAccountRequestCapabilitiesUsBankTransferPayments | None
     ) = None
+
+    # The vipps_payments capability.
+    vipps_payments: PostAccountsAccountRequestCapabilitiesVippsPayments | None = None
 
     # The wero_payments capability.
     wero_payments: PostAccountsAccountRequestCapabilitiesWeroPayments | None = None

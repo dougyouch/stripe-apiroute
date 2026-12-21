@@ -38,6 +38,9 @@ class PostTerminalLocationsLocationRequest(BaseModel):
     # The ID of a configuration that will be used to customize all readers in this location.
     configuration_overrides: str | Literal[""] | None = None
 
+    # An array of device deploy groups.
+    device_deploy_groups: list[str] | Literal[""] | None = None
+
     # A name for the location.
     display_name: str | Literal[""] | None = None
 

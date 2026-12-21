@@ -227,6 +227,7 @@ class CustomersModels(TypedClient):
             "upi",
             "us_bank_account",
             "wechat_pay",
+            "wero",
             "zip",
         ]
         | None = None,
@@ -310,6 +311,7 @@ class CustomersModels(TypedClient):
             "upi",
             "us_bank_account",
             "wechat_pay",
+            "wero",
             "zip",
         ]
         | None = None,

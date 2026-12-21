@@ -85,5 +85,5 @@ class PostPlansRequest(BaseModel):
 
     # Configures how the quantity per period should be determined. Can be either `metered` or
     # `licensed`. `licensed` automatically bills the `quantity` set when adding it to a
-    # subscription. `metered` aggregates the total usage based on usage records. Defaults to
+    # subscription. `metered` bills the total usage reported for the period, such as meter
     usage_type: Literal["licensed", "metered"] | None = None

@@ -193,6 +193,9 @@ if TYPE_CHECKING:
     from .schemas.post_setup_intents_intent_confirm_request_payment_method_options_us_bank_account_networks import (
         PostSetupIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountNetworks,
     )
+    from .schemas.post_setup_intents_intent_confirm_request_radar_options import (
+        PostSetupIntentsIntentConfirmRequestRadarOptions,
+    )
     from .schemas.post_setup_intents_intent_request import PostSetupIntentsIntentRequest
     from .schemas.post_setup_intents_intent_request_payment_method_data import (
         PostSetupIntentsIntentRequestPaymentMethodData,
@@ -528,6 +531,9 @@ if TYPE_CHECKING:
     from .schemas.post_setup_intents_request_payment_method_options_us_bank_account_networks import (
         PostSetupIntentsRequestPaymentMethodOptionsUsBankAccountNetworks,
     )
+    from .schemas.post_setup_intents_request_radar_options import (
+        PostSetupIntentsRequestRadarOptions,
+    )
     from .schemas.post_setup_intents_request_single_use import PostSetupIntentsRequestSingleUse
 
 __all__ = [
@@ -594,6 +600,7 @@ __all__ = [
     "PostSetupIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters",
     "PostSetupIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountMandateOptions",
     "PostSetupIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountNetworks",
+    "PostSetupIntentsIntentConfirmRequestRadarOptions",
     "PostSetupIntentsIntentRequest",
     "PostSetupIntentsIntentRequestPaymentMethodData",
     "PostSetupIntentsIntentRequestPaymentMethodDataAcssDebit",
@@ -707,6 +714,7 @@ __all__ = [
     "PostSetupIntentsRequestPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters",
     "PostSetupIntentsRequestPaymentMethodOptionsUsBankAccountMandateOptions",
     "PostSetupIntentsRequestPaymentMethodOptionsUsBankAccountNetworks",
+    "PostSetupIntentsRequestRadarOptions",
     "PostSetupIntentsRequestSingleUse",
     "SetupIntent",
 ]
@@ -777,6 +785,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostSetupIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters": ".schemas.post_setup_intents_intent_confirm_request_payment_method_options_us_bank_account_financial_connections_filters",
         "PostSetupIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountMandateOptions": ".schemas.post_setup_intents_intent_confirm_request_payment_method_options_us_bank_account_mandate_options",
         "PostSetupIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountNetworks": ".schemas.post_setup_intents_intent_confirm_request_payment_method_options_us_bank_account_networks",
+        "PostSetupIntentsIntentConfirmRequestRadarOptions": ".schemas.post_setup_intents_intent_confirm_request_radar_options",
         "PostSetupIntentsIntentRequest": ".schemas.post_setup_intents_intent_request",
         "PostSetupIntentsIntentRequestPaymentMethodData": ".schemas.post_setup_intents_intent_request_payment_method_data",
         "PostSetupIntentsIntentRequestPaymentMethodDataAcssDebit": ".schemas.post_setup_intents_intent_request_payment_method_data_acss_debit",
@@ -890,6 +899,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostSetupIntentsRequestPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters": ".schemas.post_setup_intents_request_payment_method_options_us_bank_account_financial_connections_filters",
         "PostSetupIntentsRequestPaymentMethodOptionsUsBankAccountMandateOptions": ".schemas.post_setup_intents_request_payment_method_options_us_bank_account_mandate_options",
         "PostSetupIntentsRequestPaymentMethodOptionsUsBankAccountNetworks": ".schemas.post_setup_intents_request_payment_method_options_us_bank_account_networks",
+        "PostSetupIntentsRequestRadarOptions": ".schemas.post_setup_intents_request_radar_options",
         "PostSetupIntentsRequestSingleUse": ".schemas.post_setup_intents_request_single_use",
         "SetupIntent": "...models.schemas.account",
     },

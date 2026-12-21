@@ -25,4 +25,10 @@ class FundingInstructionsBankTransfer(BaseModel):
     financial_addresses: list[FundingInstructionsBankTransferFinancialAddress]
 
     # The bank_transfer type
-    type_: Literal["eu_bank_transfer", "jp_bank_transfer"] = Field(alias="type")
+    type_: Literal[
+        "eu_bank_transfer",
+        "gb_bank_transfer",
+        "jp_bank_transfer",
+        "mx_bank_transfer",
+        "us_bank_transfer",
+    ] = Field(alias="type")

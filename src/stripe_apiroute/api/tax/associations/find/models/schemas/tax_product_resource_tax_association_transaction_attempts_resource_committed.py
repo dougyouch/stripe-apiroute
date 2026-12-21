@@ -12,5 +12,5 @@ __all__ = ["TaxProductResourceTaxAssociationTransactionAttemptsResourceCommitted
 class TaxProductResourceTaxAssociationTransactionAttemptsResourceCommitted(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # The [Tax Transaction](https://docs.stripe.com/api/tax/transaction/object)
+    # The [Tax Transaction](https://docs.stripe.com/api/tax/transactions/object)
     transaction: str

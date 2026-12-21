@@ -12,6 +12,7 @@ from apiroute import TypedClient
 if TYPE_CHECKING:
     from .models import (
         DeletedTerminalReader,
+        GetTerminalReadersDeploymentDetails,
         GetTerminalReadersResponse,
         PostTerminalReadersReaderCancelActionRequest,
         PostTerminalReadersReaderCollectInputsRequest,
@@ -33,6 +34,8 @@ class TerminalReadersModels(TypedClient):
     def list(
         self,
         *,
+        deployment_details: GetTerminalReadersDeploymentDetails | None = None,
+        device_deploy_group: str | None = None,
         device_type: Literal[
             "bbpos_chipper2x",
             "bbpos_wisepad3",
@@ -74,6 +77,8 @@ class TerminalReadersModels(TypedClient):
         return self._call(
             "list",
             "GetTerminalReadersResponse",
+            deployment_details=deployment_details,
+            device_deploy_group=device_deploy_group,
             device_type=device_type,
             ending_before=ending_before,
             expand=expand,
@@ -87,6 +92,8 @@ class TerminalReadersModels(TypedClient):
     def list_all(
         self,
         *,
+        deployment_details: GetTerminalReadersDeploymentDetails | None = None,
+        device_deploy_group: str | None = None,
         device_type: Literal[
             "bbpos_chipper2x",
             "bbpos_wisepad3",
@@ -128,6 +135,8 @@ class TerminalReadersModels(TypedClient):
         return self._paginate(
             "list_all",
             "TerminalReader",
+            deployment_details=deployment_details,
+            device_deploy_group=device_deploy_group,
             device_type=device_type,
             ending_before=ending_before,
             expand=expand,
@@ -191,60 +200,86 @@ class TerminalReadersModels(TypedClient):
         reader: str,
         *,
         body: PostTerminalReadersReaderCollectInputsRequest,
-    ) -> TerminalReader:
+    ) -> TerminalReader | DeletedTerminalReader:
         """Collect inputs using a Reader"""
-        return self._call("collect_inputs", "TerminalReader", reader=reader, body=body)
+        return self._call(
+            "collect_inputs", "TerminalReader | DeletedTerminalReader", reader=reader, body=body
+        )
 
     def collect_payment_method(
         self,
         reader: str,
         *,
         body: PostTerminalReadersReaderCollectPaymentMethodRequest,
-    ) -> TerminalReader:
+    ) -> TerminalReader | DeletedTerminalReader:
         """Hand off a PaymentIntent to a Reader and collect card details"""
-        return self._call("collect_payment_method", "TerminalReader", reader=reader, body=body)
+        return self._call(
+            "collect_payment_method",
+            "TerminalReader | DeletedTerminalReader",
+            reader=reader,
+            body=body,
+        )
 
     def confirm_payment_intent(
         self,
         reader: str,
         *,
         body: PostTerminalReadersReaderConfirmPaymentIntentRequest,
-    ) -> TerminalReader:
+    ) -> TerminalReader | DeletedTerminalReader:
         """Confirm a PaymentIntent on the Reader"""
-        return self._call("confirm_payment_intent", "TerminalReader", reader=reader, body=body)
+        return self._call(
+            "confirm_payment_intent",
+            "TerminalReader | DeletedTerminalReader",
+            reader=reader,
+            body=body,
+        )
 
     def process_payment_intent(
         self,
         reader: str,
         *,
         body: PostTerminalReadersReaderProcessPaymentIntentRequest,
-    ) -> TerminalReader:
+    ) -> TerminalReader | DeletedTerminalReader:
         """Hand-off a PaymentIntent to a Reader"""
-        return self._call("process_payment_intent", "TerminalReader", reader=reader, body=body)
+        return self._call(
+            "process_payment_intent",
+            "TerminalReader | DeletedTerminalReader",
+            reader=reader,
+            body=body,
+        )
 
     def process_setup_intent(
         self,
         reader: str,
         *,
         body: PostTerminalReadersReaderProcessSetupIntentRequest,
-    ) -> TerminalReader:
+    ) -> TerminalReader | DeletedTerminalReader:
         """Hand-off a SetupIntent to a Reader"""
-        return self._call("process_setup_intent", "TerminalReader", reader=reader, body=body)
+        return self._call(
+            "process_setup_intent",
+            "TerminalReader | DeletedTerminalReader",
+            reader=reader,
+            body=body,
+        )
 
     def refund_payment(
         self,
         reader: str,
         *,
         body: PostTerminalReadersReaderRefundPaymentRequest | None = None,
-    ) -> TerminalReader:
+    ) -> TerminalReader | DeletedTerminalReader:
         """Refund a Charge or a PaymentIntent in-person"""
-        return self._call("refund_payment", "TerminalReader", reader=reader, body=body)
+        return self._call(
+            "refund_payment", "TerminalReader | DeletedTerminalReader", reader=reader, body=body
+        )
 
     def set_reader_display(
         self,
         reader: str,
         *,
         body: PostTerminalReadersReaderSetReaderDisplayRequest,
-    ) -> TerminalReader:
+    ) -> TerminalReader | DeletedTerminalReader:
         """Set reader display"""
-        return self._call("set_reader_display", "TerminalReader", reader=reader, body=body)
+        return self._call(
+            "set_reader_display", "TerminalReader | DeletedTerminalReader", reader=reader, body=body
+        )

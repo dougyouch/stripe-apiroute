@@ -6,13 +6,20 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
+from .payment_flows_amount_details_client_line_items import PaymentFlowsAmountDetailsClientLineItems
 from .payment_flows_amount_details_client_resource_tip import (
     PaymentFlowsAmountDetailsClientResourceTip,
 )
+from .payment_flows_amount_details_resource_error import PaymentFlowsAmountDetailsResourceError
 
 __all__ = ["PaymentFlowsAmountDetailsClient"]
 
 
 class PaymentFlowsAmountDetailsClient(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+    error: PaymentFlowsAmountDetailsResourceError | None = None
+
+    # A list of line items, each containing information about a product in the PaymentIntent.
+    # There is a maximum of 200 line items.
+    line_items: PaymentFlowsAmountDetailsClientLineItems | None = None
     tip: PaymentFlowsAmountDetailsClientResourceTip | None = None

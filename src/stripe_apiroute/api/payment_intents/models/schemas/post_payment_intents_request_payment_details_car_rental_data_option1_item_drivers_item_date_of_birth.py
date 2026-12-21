@@ -22,5 +22,5 @@ class PostPaymentIntentsRequestPaymentDetailsCarRentalDataOption1ItemDriversItem
     # Month of birth (1-12).
     month: int
 
-    # Year of birth (must be greater than 1900).
+    # Year of birth (1900 or later).
     year: int

@@ -16,7 +16,7 @@ __all__ = ["TestHelpersTestClock"]
 
 
 class TestHelpersTestClock(BaseModel):
-    """A test clock enables deterministic control over objects in testmode. With a test
+    """A test clock enables deterministic control over objects in a sandbox. With a test
     clock, you can create
     objects at a frozen time in the past or future, and advance to a specific future time
     to observe webhooks and state changes. After the clock advances,
@@ -39,8 +39,8 @@ class TestHelpersTestClock(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The custom name supplied at creation.

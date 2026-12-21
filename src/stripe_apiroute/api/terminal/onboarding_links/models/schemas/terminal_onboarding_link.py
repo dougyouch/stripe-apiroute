@@ -28,5 +28,6 @@ class TerminalOnboardingLink(BaseModel):
     # Stripe account ID to generate the link for.
     on_behalf_of: str | None
 
-    # The link passed back to the user for their onboarding.
+    # The link passed back to the user for their onboarding. This URL expires 30 minutes after
+    # creation. If it expires, create a new onboarding link.
     redirect_url: str

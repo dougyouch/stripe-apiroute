@@ -19,15 +19,15 @@ class EntitlementsFeature(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # Inactive features cannot be attached to new products and will not be returned from the
-    # features list endpoint.
+    # Inactive features cannot be attached to new products. The features list endpoint returns
+    # them unless you set `archived` to `false`.
     active: bool
 
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # A unique key you provide as your own system identifier. This may be up to 80 characters.

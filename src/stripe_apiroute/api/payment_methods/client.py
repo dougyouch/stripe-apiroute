@@ -95,6 +95,7 @@ class PaymentMethodsSection(Section):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
             | None,
@@ -175,6 +176,7 @@ class PaymentMethodsSection(Section):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
             | None,

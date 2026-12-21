@@ -8,6 +8,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from .insights_resources_payment_evaluation_additional_details import (
+    InsightsResourcesPaymentEvaluationAdditionalDetails,
+)
 from .insights_resources_payment_evaluation_client_device_metadata import (
     InsightsResourcesPaymentEvaluationClientDeviceMetadata,
 )
@@ -32,6 +35,7 @@ class RadarPaymentEvaluation(BaseModel):
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+    additional_details: InsightsResourcesPaymentEvaluationAdditionalDetails | None = None
 
     # Client device metadata attached to this payment evaluation.
     client_device_metadata_details: (
@@ -51,8 +55,8 @@ class RadarPaymentEvaluation(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

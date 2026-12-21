@@ -12,5 +12,5 @@ __all__ = ["TreasuryReceivedDebitsResourceStatusTransitions"]
 class TreasuryReceivedDebitsResourceStatusTransitions(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # Timestamp describing when the DebitReversal changed status to `completed`.
+    # Timestamp describing when the DebitReversal reached its final status.
     completed_at: int | None

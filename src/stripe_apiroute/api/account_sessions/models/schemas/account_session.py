@@ -42,8 +42,8 @@ class AccountSession(BaseModel):
     # The timestamp at which this AccountSession will expire.
     expires_at: int
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.

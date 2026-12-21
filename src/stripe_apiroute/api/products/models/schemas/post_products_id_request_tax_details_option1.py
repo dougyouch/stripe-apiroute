@@ -14,8 +14,8 @@ __all__ = ["PostProductsIdRequestTaxDetailsOption1"]
 class PostProductsIdRequestTaxDetailsOption1(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-
-    # location-performance), this is required, optional, or not supported.
+    # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required,
+    # optional, or not supported.
     performance_location: str | None = None
 
     # A [tax code](https://docs.stripe.com/tax/tax-categories) ID.

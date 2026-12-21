@@ -232,6 +232,9 @@ if TYPE_CHECKING:
     from .schemas.post_accounts_account_request_capabilities_us_bank_transfer_payments import (
         PostAccountsAccountRequestCapabilitiesUsBankTransferPayments,
     )
+    from .schemas.post_accounts_account_request_capabilities_vipps_payments import (
+        PostAccountsAccountRequestCapabilitiesVippsPayments,
+    )
     from .schemas.post_accounts_account_request_capabilities_wero_payments import (
         PostAccountsAccountRequestCapabilitiesWeroPayments,
     )
@@ -615,6 +618,9 @@ if TYPE_CHECKING:
     from .schemas.post_accounts_request_capabilities_us_bank_transfer_payments import (
         PostAccountsRequestCapabilitiesUsBankTransferPayments,
     )
+    from .schemas.post_accounts_request_capabilities_vipps_payments import (
+        PostAccountsRequestCapabilitiesVippsPayments,
+    )
     from .schemas.post_accounts_request_capabilities_wero_payments import (
         PostAccountsRequestCapabilitiesWeroPayments,
     )
@@ -686,6 +692,12 @@ if TYPE_CHECKING:
     )
     from .schemas.post_accounts_request_documents_proof_of_business_presence import (
         PostAccountsRequestDocumentsProofOfBusinessPresence,
+    )
+    from .schemas.post_accounts_request_documents_proof_of_registration import (
+        PostAccountsRequestDocumentsProofOfRegistration,
+    )
+    from .schemas.post_accounts_request_documents_proof_of_registration_signer import (
+        PostAccountsRequestDocumentsProofOfRegistrationSigner,
     )
     from .schemas.post_accounts_request_documents_proof_of_ultimate_beneficial_ownership import (
         PostAccountsRequestDocumentsProofOfUltimateBeneficialOwnership,
@@ -846,6 +858,7 @@ __all__ = [
     "PostAccountsAccountRequestCapabilitiesUpiPayments",
     "PostAccountsAccountRequestCapabilitiesUsBankAccountAchPayments",
     "PostAccountsAccountRequestCapabilitiesUsBankTransferPayments",
+    "PostAccountsAccountRequestCapabilitiesVippsPayments",
     "PostAccountsAccountRequestCapabilitiesWeroPayments",
     "PostAccountsAccountRequestCapabilitiesZipPayments",
     "PostAccountsAccountRequestCompany",
@@ -979,6 +992,7 @@ __all__ = [
     "PostAccountsRequestCapabilitiesUpiPayments",
     "PostAccountsRequestCapabilitiesUsBankAccountAchPayments",
     "PostAccountsRequestCapabilitiesUsBankTransferPayments",
+    "PostAccountsRequestCapabilitiesVippsPayments",
     "PostAccountsRequestCapabilitiesWeroPayments",
     "PostAccountsRequestCapabilitiesZipPayments",
     "PostAccountsRequestCompany",
@@ -1007,6 +1021,8 @@ __all__ = [
     "PostAccountsRequestDocumentsCompanyTaxIdVerification",
     "PostAccountsRequestDocumentsProofOfAddress",
     "PostAccountsRequestDocumentsProofOfBusinessPresence",
+    "PostAccountsRequestDocumentsProofOfRegistration",
+    "PostAccountsRequestDocumentsProofOfRegistrationSigner",
     "PostAccountsRequestDocumentsProofOfUltimateBeneficialOwnership",
     "PostAccountsRequestDocumentsProofOfUltimateBeneficialOwnershipSigner",
     "PostAccountsRequestGroups",
@@ -1123,6 +1139,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostAccountsAccountRequestCapabilitiesUpiPayments": ".schemas.post_accounts_account_request_capabilities_upi_payments",
         "PostAccountsAccountRequestCapabilitiesUsBankAccountAchPayments": ".schemas.post_accounts_account_request_capabilities_us_bank_account_ach_payments",
         "PostAccountsAccountRequestCapabilitiesUsBankTransferPayments": ".schemas.post_accounts_account_request_capabilities_us_bank_transfer_payments",
+        "PostAccountsAccountRequestCapabilitiesVippsPayments": ".schemas.post_accounts_account_request_capabilities_vipps_payments",
         "PostAccountsAccountRequestCapabilitiesWeroPayments": ".schemas.post_accounts_account_request_capabilities_wero_payments",
         "PostAccountsAccountRequestCapabilitiesZipPayments": ".schemas.post_accounts_account_request_capabilities_zip_payments",
         "PostAccountsAccountRequestCompany": ".schemas.post_accounts_account_request_company",
@@ -1256,6 +1273,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostAccountsRequestCapabilitiesUpiPayments": ".schemas.post_accounts_request_capabilities_upi_payments",
         "PostAccountsRequestCapabilitiesUsBankAccountAchPayments": ".schemas.post_accounts_request_capabilities_us_bank_account_ach_payments",
         "PostAccountsRequestCapabilitiesUsBankTransferPayments": ".schemas.post_accounts_request_capabilities_us_bank_transfer_payments",
+        "PostAccountsRequestCapabilitiesVippsPayments": ".schemas.post_accounts_request_capabilities_vipps_payments",
         "PostAccountsRequestCapabilitiesWeroPayments": ".schemas.post_accounts_request_capabilities_wero_payments",
         "PostAccountsRequestCapabilitiesZipPayments": ".schemas.post_accounts_request_capabilities_zip_payments",
         "PostAccountsRequestCompany": ".schemas.post_accounts_request_company",
@@ -1284,6 +1302,8 @@ __getattr__, __dir__ = lazy_exports(
         "PostAccountsRequestDocumentsCompanyTaxIdVerification": ".schemas.post_accounts_request_documents_company_tax_id_verification",
         "PostAccountsRequestDocumentsProofOfAddress": ".schemas.post_accounts_request_documents_proof_of_address",
         "PostAccountsRequestDocumentsProofOfBusinessPresence": ".schemas.post_accounts_request_documents_proof_of_business_presence",
+        "PostAccountsRequestDocumentsProofOfRegistration": ".schemas.post_accounts_request_documents_proof_of_registration",
+        "PostAccountsRequestDocumentsProofOfRegistrationSigner": ".schemas.post_accounts_request_documents_proof_of_registration_signer",
         "PostAccountsRequestDocumentsProofOfUltimateBeneficialOwnership": ".schemas.post_accounts_request_documents_proof_of_ultimate_beneficial_ownership",
         "PostAccountsRequestDocumentsProofOfUltimateBeneficialOwnershipSigner": ".schemas.post_accounts_request_documents_proof_of_ultimate_beneficial_ownership_signer",
         "PostAccountsRequestGroups": ".schemas.post_accounts_request_groups",

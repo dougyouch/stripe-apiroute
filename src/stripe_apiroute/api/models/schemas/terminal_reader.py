@@ -8,8 +8,13 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from .terminal_device_deploy_group import TerminalDeviceDeployGroup
 from .terminal_location import TerminalLocation
+from .terminal_reader_reader_resource_deployment_details import (
+    TerminalReaderReaderResourceDeploymentDetails,
+)
 from .terminal_reader_reader_resource_reader_action import TerminalReaderReaderResourceReaderAction
+from .terminal_reader_reader_resource_software import TerminalReaderReaderResourceSoftware
 
 __all__ = ["TerminalReader"]
 
@@ -25,6 +30,12 @@ class TerminalReader(BaseModel):
 
     # The most recent action performed by the reader.
     action: TerminalReaderReaderResourceReaderAction | None
+
+    # Details about the last deployment for this Reader.
+    deployment_details: TerminalReaderReaderResourceDeploymentDetails | None
+
+    # The DeviceDeployGroup which this reader belongs to.
+    device_deploy_group: str | TerminalDeviceDeployGroup | None
 
     # The current software version of the reader.
     device_sw_version: str | None
@@ -68,13 +79,17 @@ class TerminalReader(BaseModel):
     # Custom label given to the reader for easier identification.
     label: str
 
+    # The last time this reader reported to Stripe backend. Measured in seconds since the Unix
+    # epoch.
+    last_reported_at: int | None
+
     # The last time this reader reported to Stripe backend. Timestamp is measured in
     # milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use
     # seconds, this field uses milliseconds.
     last_seen_at: int | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The location identifier of the reader.
@@ -90,6 +105,9 @@ class TerminalReader(BaseModel):
 
     # Serial number of the reader.
     serial_number: str
+
+    # A description of software versions on this reader.
+    software: TerminalReaderReaderResourceSoftware | None
 
     # The networking status of the reader. This value is `null` for mobile readers. We do not
     # recommend using this field in flows that may block taking payments.

@@ -15,7 +15,7 @@ __all__ = ["PostAccountSessionsRequestComponentsPaymentDisputes"]
 
 class PostAccountSessionsRequestComponentsPaymentDisputes(BaseModel):
     """Configuration for the [payment disputes](/connect/supported-embedded-
-    components/payment-disputes/) embedded component.
+    components/disputes-for-a-payment/) embedded component.
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

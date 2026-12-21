@@ -33,5 +33,5 @@ class TestHelpersIssuingTransactionsCreateForceCaptureSection(Section):
         *,
         body: dict[str, Any],
     ) -> dict[str, Any]:
-        """Create a test-mode force capture"""
+        """Create a force capture in a sandbox"""
         ...

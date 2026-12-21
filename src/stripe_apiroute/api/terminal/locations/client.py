@@ -28,6 +28,7 @@ class TerminalLocationsSection(Section):
     def list(
         self,
         *,
+        device_deploy_group: Annotated[str | None, Query("device_deploy_group")] = None,
         ending_before: Annotated[str | None, Query("ending_before")] = None,
         expand: Annotated[builtins.list[str] | None, Query("expand")] = None,
         limit: Annotated[int | None, Query("limit")] = None,
@@ -40,6 +41,7 @@ class TerminalLocationsSection(Section):
     def list_all(
         self,
         *,
+        device_deploy_group: Annotated[str | None, Query("device_deploy_group")] = None,
         ending_before: Annotated[str | None, Query("ending_before")] = None,
         expand: Annotated[builtins.list[str] | None, Query("expand")] = None,
         limit: Annotated[int | None, Query("limit")] = None,

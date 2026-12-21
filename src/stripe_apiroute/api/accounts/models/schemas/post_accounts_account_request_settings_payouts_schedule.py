@@ -13,8 +13,8 @@ __all__ = ["PostAccountsAccountRequestSettingsPayoutsSchedule"]
 
 class PostAccountsAccountRequestSettingsPayoutsSchedule(BaseModel):
     """Details on when funds from charges are available, and when they are paid out to an
-    external account. For details, see our [Setting Bank and Debit Card
-    Payouts](/connect/bank-transfers#payout-information) documentation.
+    external account. For details, see [Manage payout schedule](/connect/manage-payout-
+    schedule).
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
@@ -30,7 +30,7 @@ class PostAccountsAccountRequestSettingsPayoutsSchedule(BaseModel):
 
     # The day of the month when available funds are paid out, specified as a number between 1--
     # 31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on
-    # the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+    # the last day of a shorter month. Required and applicable only if `interval` is `monthly`
     monthly_anchor: int | None = None
 
     # The days of the month when available funds are paid out, specified as an array of numbers
@@ -39,13 +39,15 @@ class PostAccountsAccountRequestSettingsPayoutsSchedule(BaseModel):
     monthly_payout_days: list[int] | None = None
 
     # The day of the week when available funds are paid out, specified as `monday`, `tuesday`,
-    # etc. Required and applicable only if `interval` is `weekly`.
+    # etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is
+    # not set.
     weekly_anchor: (
         Literal["friday", "monday", "saturday", "sunday", "thursday", "tuesday", "wednesday"] | None
     ) = None
 
     # The days of the week when available funds are paid out, specified as an array, e.g.,
-    # [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+    # [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and
+    # `weekly_anchor` is not set.
     weekly_payout_days: (
         list[Literal["friday", "monday", "thursday", "tuesday", "wednesday"]] | None
     ) = None

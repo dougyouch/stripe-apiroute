@@ -18,6 +18,11 @@ class PostPaymentIntentsRequestRadarOptions(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
+    # Whether this transaction starts a free trial. Set to `true` for a free trial or `false`
+    # otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing
+    # or metadata to determine trial status.
+    is_free_trial: bool | None = None
+
     # The referrer URL of the current checkout session. You can use this to supply session-level
     # referrer data when a Radar Session isn't available or doesn't contain a referrer.
     referrer: str | Literal[""] | None = None

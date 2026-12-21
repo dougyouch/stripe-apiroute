@@ -85,6 +85,7 @@ from .payment_method_options_sunbit import PaymentMethodOptionsSunbit
 from .payment_method_options_twint import PaymentMethodOptionsTwint
 from .payment_method_options_upi import PaymentMethodOptionsUpi
 from .payment_method_options_wechat_pay import PaymentMethodOptionsWechatPay
+from .payment_method_options_wero import PaymentMethodOptionsWero
 from .payment_method_options_zip import PaymentMethodOptionsZip
 
 __all__ = ["PaymentIntentPaymentMethodOptions"]
@@ -149,4 +150,5 @@ class PaymentIntentPaymentMethodOptions(BaseModel):
     upi: PaymentMethodOptionsUpi | None = None
     us_bank_account: PaymentIntentPaymentMethodOptionsUsBankAccount | None = None
     wechat_pay: PaymentMethodOptionsWechatPay | None = None
+    wero: PaymentMethodOptionsWero | None = None
     zip: PaymentMethodOptionsZip | None = None

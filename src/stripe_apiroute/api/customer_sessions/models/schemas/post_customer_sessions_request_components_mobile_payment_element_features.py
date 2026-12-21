@@ -36,9 +36,9 @@ class PostCustomerSessionsRequestComponentsMobilePaymentElementFeatures(BaseMode
     # com/api/payment_methods/object#payment_method_object-allow_redisplay) value on the
     payment_method_save: Literal["disabled", "enabled"] | None = None
 
-    # Allows overriding the value of allow_override when saving a new payment method when
+    # Allows overriding the value of [`allow_redisplay`](https://docs.stripe.com/api/payment_met
+    # hods/object#payment_method_object-allow_redisplay) when saving a new payment method when
     # payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
-    # If not specified, defaults to `nil` (no override value).
     payment_method_save_allow_redisplay_override: (
         Literal["always", "limited", "unspecified"] | None
     ) = None

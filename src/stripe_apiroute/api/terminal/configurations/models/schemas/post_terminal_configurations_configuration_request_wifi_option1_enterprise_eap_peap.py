@@ -16,7 +16,9 @@ class PostTerminalConfigurationsConfigurationRequestWifiOption1EnterpriseEapPeap
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # A File ID representing a PEM file containing the server certificate
+    # A File ID representing a PEM file containing the server certificate. The certificate is
+    # not currently used to validate the identity of the server, but will be used in a future
+    # device update.
     ca_certificate_file: str | None = None
 
     # Password for connecting to the WiFi network

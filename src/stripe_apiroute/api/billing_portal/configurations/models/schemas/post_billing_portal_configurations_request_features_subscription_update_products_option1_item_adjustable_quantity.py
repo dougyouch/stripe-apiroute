@@ -20,7 +20,7 @@ class PostBillingPortalConfigurationsRequestFeaturesSubscriptionUpdateProductsOp
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # Set to true if the quantity can be adjusted to any non-negative integer.
+    # Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
     enabled: bool
 
     # The maximum quantity that can be set for the product.

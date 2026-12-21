@@ -7,8 +7,9 @@ from typing import TYPE_CHECKING
 from apiroute import lazy_exports
 
 if TYPE_CHECKING:
+    from ....models.schemas.deleted_terminal_reader import DeletedTerminalReader
     from ....models.schemas.terminal_reader import TerminalReader
-    from .schemas.deleted_terminal_reader import DeletedTerminalReader
+    from .schemas.get_terminal_readers_deployment_details import GetTerminalReadersDeploymentDetails
     from .schemas.get_terminal_readers_response import GetTerminalReadersResponse
     from .schemas.post_terminal_readers_reader_cancel_action_request import (
         PostTerminalReadersReaderCancelActionRequest,
@@ -81,6 +82,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "DeletedTerminalReader",
+    "GetTerminalReadersDeploymentDetails",
     "GetTerminalReadersResponse",
     "PostTerminalReadersReaderCancelActionRequest",
     "PostTerminalReadersReaderCollectInputsRequest",
@@ -112,7 +114,8 @@ __all__ = [
 __getattr__, __dir__ = lazy_exports(
     __name__,
     {
-        "DeletedTerminalReader": ".schemas.deleted_terminal_reader",
+        "DeletedTerminalReader": "....models.schemas.deleted_terminal_reader",
+        "GetTerminalReadersDeploymentDetails": ".schemas.get_terminal_readers_deployment_details",
         "GetTerminalReadersResponse": ".schemas.get_terminal_readers_response",
         "PostTerminalReadersReaderCancelActionRequest": ".schemas.post_terminal_readers_reader_cancel_action_request",
         "PostTerminalReadersReaderCollectInputsRequest": ".schemas.post_terminal_readers_reader_collect_inputs_request",

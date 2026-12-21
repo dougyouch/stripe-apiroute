@@ -43,8 +43,8 @@ class PostBalanceSettingsRequestPaymentsPayouts(BaseModel):
     minimum_balance_by_currency: dict[str, int | Literal[""]] | Literal[""] | None = None
 
     # Details on when funds from charges are available, and when they are paid out to an
-    # external account. For details, see our [Setting Bank and Debit Card
-    # Payouts](/connect/bank-transfers#payout-information) documentation.
+    # external account. For details, see [Manage payout schedule](/connect/manage-payout-
+    # schedule).
     schedule: PostBalanceSettingsRequestPaymentsPayoutsSchedule | None = None
 
     # The text that appears on the bank account statement for payouts. If not set, this defaults

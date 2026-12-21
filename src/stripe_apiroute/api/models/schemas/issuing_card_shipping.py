@@ -27,7 +27,7 @@ class IssuingCardShipping(BaseModel):
     business_name: str | None
 
     # The delivery company that shipped a card.
-    carrier: Literal["correos", "dhl", "fedex", "royal_mail", "usps"] | None
+    carrier: Literal["australia_post", "correos", "dhl", "fedex", "royal_mail", "usps"] | None
 
     # Additional information that may be required for clearing customs.
     customs: IssuingCardShippingCustoms | None
@@ -48,8 +48,8 @@ class IssuingCardShipping(BaseModel):
     phone_number: str | None
 
     # Whether a signature is required for card delivery. This feature is only supported for US
-    # users. Standard shipping service does not support signature on delivery. The default value
-    # for standard shipping service is false and for express and priority services is true.
+    # users. Standard shipping service does not support signature on delivery. Defaults to
+    # `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a
     require_signature: bool | None
 
     # Shipment service, such as `standard` or `express`.

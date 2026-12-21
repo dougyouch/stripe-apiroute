@@ -37,7 +37,7 @@ class CustomersSourcesModels(TypedClient):
         object: str | None = None,
         starting_after: str | None = None,
     ) -> GetCustomersCustomerSourcesResponse:
-        """List sources for a specified customer."""
+        """List customer sources"""
         return self._call(
             "list",
             "GetCustomersCustomerSourcesResponse",
@@ -59,7 +59,7 @@ class CustomersSourcesModels(TypedClient):
         object: str | None = None,
         starting_after: str | None = None,
     ) -> Iterator[PaymentSource]:
-        """List sources for a specified customer."""
+        """List customer sources"""
         return self._paginate(
             "list_all",
             "PaymentSource",

@@ -67,8 +67,8 @@ class TaxRate(BaseModel):
     # defined tax rates.
     jurisdiction_level: Literal["city", "country", "county", "district", "multiple", "state"] | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -83,9 +83,9 @@ class TaxRate(BaseModel):
     # this percentage includes the statutory tax rate of non-taxable jurisdictions.
     percentage: float
 
-    # Indicates the type of tax rate applied to the taxable amount. This value can be `null`
-    # when no tax applies to the location. This field is only present for TaxRates created by
-    # Stripe Tax.
+    # Indicates the type of tax rate applied to the taxable amount. For tax rates created by
+    # Stripe Tax, this value can be `null` when no tax applies to the location. For all other
+    # tax rates, the value is always `percentage`.
     rate_type: Literal["flat_amount", "percentage"] | None
 
     # [ISO 3166-2 subdivision code](https://en.wikipedia.org/wiki/ISO_3166-2), without country

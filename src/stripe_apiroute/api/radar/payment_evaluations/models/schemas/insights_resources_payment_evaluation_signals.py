@@ -18,6 +18,13 @@ class InsightsResourcesPaymentEvaluationSignals(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
+    # The likelihood that a bot, agent, or automated process is responsible for this
+    # `PaymentEvaluation`.
+    bot: InsightsResourcesPaymentEvaluationSignalV2 | None = None
+
+    # The likelihood that this `PaymentEvaluation` is part of a card testing attack.
+    card_testing: InsightsResourcesPaymentEvaluationSignalV2 | None = None
+
     # The likelihood that this `PaymentEvaluation` results in an early fraud warning.
     early_fraud_warning: InsightsResourcesPaymentEvaluationSignalV2 | None
 

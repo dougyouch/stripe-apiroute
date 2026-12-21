@@ -6,13 +6,18 @@
 
 from __future__ import annotations
 
-from typing import Any
+from pydantic import BaseModel, ConfigDict
 
 __all__ = [
     "PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceWalletResourceLink"
 ]
 
 
-PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceWalletResourceLink = dict[
-    str, Any
-]
+class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceWalletResourceLink(
+    BaseModel
+):
+    model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+
+    # The [funding source group code](https://docs.stripe.com/payments/link/link-payment-
+    # methods) applied to this Link payment at confirmation time.
+    funding_source_group: str | None

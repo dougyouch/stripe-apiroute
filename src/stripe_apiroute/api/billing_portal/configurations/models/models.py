@@ -20,6 +20,9 @@ if TYPE_CHECKING:
     from .schemas.post_billing_portal_configurations_configuration_request_features import (
         PostBillingPortalConfigurationsConfigurationRequestFeatures,
     )
+    from .schemas.post_billing_portal_configurations_configuration_request_features_browser_binding import (
+        PostBillingPortalConfigurationsConfigurationRequestFeaturesBrowserBinding,
+    )
     from .schemas.post_billing_portal_configurations_configuration_request_features_customer_update import (
         PostBillingPortalConfigurationsConfigurationRequestFeaturesCustomerUpdate,
     )
@@ -71,6 +74,9 @@ if TYPE_CHECKING:
     from .schemas.post_billing_portal_configurations_request_features import (
         PostBillingPortalConfigurationsRequestFeatures,
     )
+    from .schemas.post_billing_portal_configurations_request_features_browser_binding import (
+        PostBillingPortalConfigurationsRequestFeaturesBrowserBinding,
+    )
     from .schemas.post_billing_portal_configurations_request_features_customer_update import (
         PostBillingPortalConfigurationsRequestFeaturesCustomerUpdate,
     )
@@ -120,6 +126,7 @@ __all__ = [
     "PostBillingPortalConfigurationsConfigurationRequest",
     "PostBillingPortalConfigurationsConfigurationRequestBusinessProfile",
     "PostBillingPortalConfigurationsConfigurationRequestFeatures",
+    "PostBillingPortalConfigurationsConfigurationRequestFeaturesBrowserBinding",
     "PostBillingPortalConfigurationsConfigurationRequestFeaturesCustomerUpdate",
     "PostBillingPortalConfigurationsConfigurationRequestFeaturesInvoiceHistory",
     "PostBillingPortalConfigurationsConfigurationRequestFeaturesPaymentMethodUpdate",
@@ -137,6 +144,7 @@ __all__ = [
     "PostBillingPortalConfigurationsRequest",
     "PostBillingPortalConfigurationsRequestBusinessProfile",
     "PostBillingPortalConfigurationsRequestFeatures",
+    "PostBillingPortalConfigurationsRequestFeaturesBrowserBinding",
     "PostBillingPortalConfigurationsRequestFeaturesCustomerUpdate",
     "PostBillingPortalConfigurationsRequestFeaturesInvoiceHistory",
     "PostBillingPortalConfigurationsRequestFeaturesPaymentMethodUpdate",
@@ -161,6 +169,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostBillingPortalConfigurationsConfigurationRequest": ".schemas.post_billing_portal_configurations_configuration_request",
         "PostBillingPortalConfigurationsConfigurationRequestBusinessProfile": ".schemas.post_billing_portal_configurations_configuration_request_business_profile",
         "PostBillingPortalConfigurationsConfigurationRequestFeatures": ".schemas.post_billing_portal_configurations_configuration_request_features",
+        "PostBillingPortalConfigurationsConfigurationRequestFeaturesBrowserBinding": ".schemas.post_billing_portal_configurations_configuration_request_features_browser_binding",
         "PostBillingPortalConfigurationsConfigurationRequestFeaturesCustomerUpdate": ".schemas.post_billing_portal_configurations_configuration_request_features_customer_update",
         "PostBillingPortalConfigurationsConfigurationRequestFeaturesInvoiceHistory": ".schemas.post_billing_portal_configurations_configuration_request_features_invoice_history",
         "PostBillingPortalConfigurationsConfigurationRequestFeaturesPaymentMethodUpdate": ".schemas.post_billing_portal_configurations_configuration_request_features_payment_method_update",
@@ -178,6 +187,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostBillingPortalConfigurationsRequest": ".schemas.post_billing_portal_configurations_request",
         "PostBillingPortalConfigurationsRequestBusinessProfile": ".schemas.post_billing_portal_configurations_request_business_profile",
         "PostBillingPortalConfigurationsRequestFeatures": ".schemas.post_billing_portal_configurations_request_features",
+        "PostBillingPortalConfigurationsRequestFeaturesBrowserBinding": ".schemas.post_billing_portal_configurations_request_features_browser_binding",
         "PostBillingPortalConfigurationsRequestFeaturesCustomerUpdate": ".schemas.post_billing_portal_configurations_request_features_customer_update",
         "PostBillingPortalConfigurationsRequestFeaturesInvoiceHistory": ".schemas.post_billing_portal_configurations_request_features_invoice_history",
         "PostBillingPortalConfigurationsRequestFeaturesPaymentMethodUpdate": ".schemas.post_billing_portal_configurations_request_features_payment_method_update",

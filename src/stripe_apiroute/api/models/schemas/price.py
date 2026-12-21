@@ -69,8 +69,8 @@ class Price(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # A lookup key used to retrieve prices dynamically from a static string. This may be up to
@@ -95,8 +95,8 @@ class Price(BaseModel):
     recurring: Recurring | None
 
     # Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-
-    # categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in
-    # the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or
+    # codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings.
+    # Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of
     tax_behavior: Literal["exclusive", "inclusive", "unspecified"] | None
 
     # Each element represents a pricing tier. This parameter requires `billing_scheme` to be set
@@ -164,8 +164,8 @@ class Product(BaseModel):
     # customer.
     images: list[str]
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # A list of up to 15 marketing features for this product. These are displayed in [pricing

@@ -386,6 +386,12 @@ if TYPE_CHECKING:
     from .schemas.post_payment_method_configurations_configuration_request_wechat_pay_display_preference import (
         PostPaymentMethodConfigurationsConfigurationRequestWechatPayDisplayPreference,
     )
+    from .schemas.post_payment_method_configurations_configuration_request_wero import (
+        PostPaymentMethodConfigurationsConfigurationRequestWero,
+    )
+    from .schemas.post_payment_method_configurations_configuration_request_wero_display_preference import (
+        PostPaymentMethodConfigurationsConfigurationRequestWeroDisplayPreference,
+    )
     from .schemas.post_payment_method_configurations_configuration_request_zip import (
         PostPaymentMethodConfigurationsConfigurationRequestZip,
     )
@@ -761,6 +767,12 @@ if TYPE_CHECKING:
     from .schemas.post_payment_method_configurations_request_wechat_pay_display_preference import (
         PostPaymentMethodConfigurationsRequestWechatPayDisplayPreference,
     )
+    from .schemas.post_payment_method_configurations_request_wero import (
+        PostPaymentMethodConfigurationsRequestWero,
+    )
+    from .schemas.post_payment_method_configurations_request_wero_display_preference import (
+        PostPaymentMethodConfigurationsRequestWeroDisplayPreference,
+    )
     from .schemas.post_payment_method_configurations_request_zip import (
         PostPaymentMethodConfigurationsRequestZip,
     )
@@ -896,6 +908,8 @@ __all__ = [
     "PostPaymentMethodConfigurationsConfigurationRequestUsBankAccountDisplayPreference",
     "PostPaymentMethodConfigurationsConfigurationRequestWechatPay",
     "PostPaymentMethodConfigurationsConfigurationRequestWechatPayDisplayPreference",
+    "PostPaymentMethodConfigurationsConfigurationRequestWero",
+    "PostPaymentMethodConfigurationsConfigurationRequestWeroDisplayPreference",
     "PostPaymentMethodConfigurationsConfigurationRequestZip",
     "PostPaymentMethodConfigurationsConfigurationRequestZipDisplayPreference",
     "PostPaymentMethodConfigurationsRequest",
@@ -1021,6 +1035,8 @@ __all__ = [
     "PostPaymentMethodConfigurationsRequestUsBankAccountDisplayPreference",
     "PostPaymentMethodConfigurationsRequestWechatPay",
     "PostPaymentMethodConfigurationsRequestWechatPayDisplayPreference",
+    "PostPaymentMethodConfigurationsRequestWero",
+    "PostPaymentMethodConfigurationsRequestWeroDisplayPreference",
     "PostPaymentMethodConfigurationsRequestZip",
     "PostPaymentMethodConfigurationsRequestZipDisplayPreference",
 ]
@@ -1155,6 +1171,8 @@ __getattr__, __dir__ = lazy_exports(
         "PostPaymentMethodConfigurationsConfigurationRequestUsBankAccountDisplayPreference": ".schemas.post_payment_method_configurations_configuration_request_us_bank_account_display_preference",
         "PostPaymentMethodConfigurationsConfigurationRequestWechatPay": ".schemas.post_payment_method_configurations_configuration_request_wechat_pay",
         "PostPaymentMethodConfigurationsConfigurationRequestWechatPayDisplayPreference": ".schemas.post_payment_method_configurations_configuration_request_wechat_pay_display_preference",
+        "PostPaymentMethodConfigurationsConfigurationRequestWero": ".schemas.post_payment_method_configurations_configuration_request_wero",
+        "PostPaymentMethodConfigurationsConfigurationRequestWeroDisplayPreference": ".schemas.post_payment_method_configurations_configuration_request_wero_display_preference",
         "PostPaymentMethodConfigurationsConfigurationRequestZip": ".schemas.post_payment_method_configurations_configuration_request_zip",
         "PostPaymentMethodConfigurationsConfigurationRequestZipDisplayPreference": ".schemas.post_payment_method_configurations_configuration_request_zip_display_preference",
         "PostPaymentMethodConfigurationsRequest": ".schemas.post_payment_method_configurations_request",
@@ -1280,6 +1298,8 @@ __getattr__, __dir__ = lazy_exports(
         "PostPaymentMethodConfigurationsRequestUsBankAccountDisplayPreference": ".schemas.post_payment_method_configurations_request_us_bank_account_display_preference",
         "PostPaymentMethodConfigurationsRequestWechatPay": ".schemas.post_payment_method_configurations_request_wechat_pay",
         "PostPaymentMethodConfigurationsRequestWechatPayDisplayPreference": ".schemas.post_payment_method_configurations_request_wechat_pay_display_preference",
+        "PostPaymentMethodConfigurationsRequestWero": ".schemas.post_payment_method_configurations_request_wero",
+        "PostPaymentMethodConfigurationsRequestWeroDisplayPreference": ".schemas.post_payment_method_configurations_request_wero_display_preference",
         "PostPaymentMethodConfigurationsRequestZip": ".schemas.post_payment_method_configurations_request_zip",
         "PostPaymentMethodConfigurationsRequestZipDisplayPreference": ".schemas.post_payment_method_configurations_request_zip_display_preference",
     },

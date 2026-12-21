@@ -23,7 +23,7 @@ class BillingMeterEventSummary(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
     # Aggregated value of all the events within `start_time` (inclusive) and `end_time`
-    # (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+    # (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
     aggregated_value: float
 
     # End timestamp for this event summary (exclusive). Must be aligned with minute boundaries.
@@ -32,8 +32,8 @@ class BillingMeterEventSummary(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The meter associated with this event summary.

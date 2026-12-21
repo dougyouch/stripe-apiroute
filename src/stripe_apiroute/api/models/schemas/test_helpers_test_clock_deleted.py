@@ -16,7 +16,7 @@ class TestHelpersTestClockDeleted(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # A test clock enables deterministic control over objects in testmode. With a test clock,
+    # A test clock enables deterministic control over objects in a sandbox. With a test clock,
     # you can create objects at a frozen time in the past or future, and advance to a specific
     # future time to observe webhooks and state changes. After the clock advances, you can
     object: TestHelpersTestClock

@@ -37,8 +37,8 @@ class IssuingToken(BaseModel):
     # The last four digits of the token.
     last4: str | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The token service provider / card network associated with the token.

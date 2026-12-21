@@ -49,7 +49,7 @@ class ThreeDSecureStandaloneResourceOutcomeDetails(BaseModel):
 
     # The indicator provided to the issuer by Stripe in the AReq that indicates whether a
     # challenge is requested for this Authentication. This indicator should match the
-    # flow_preference you specified but may be overridden (for compliance reasons for example).
+    # flow_preference you specified but may be overridden (for compliance reasons or protocol
     requestor_challenge_indicator: Literal["01", "02", "03", "04", "05", "06"] | None = None
 
     # The Results Request Message (RReq) communicates the results of the authentication or

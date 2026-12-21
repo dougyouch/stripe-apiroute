@@ -13,7 +13,8 @@ __all__ = ["PostTestHelpersIssuingAuthorizationsRequestMerchantData"]
 
 class PostTestHelpersIssuingAuthorizationsRequestMerchantData(BaseModel):
     """Details about the seller (grocery store, e-commerce website, etc.) where the card
-    authorization happened.
+    authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code`
+    only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

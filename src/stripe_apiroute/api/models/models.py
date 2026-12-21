@@ -108,7 +108,10 @@ if TYPE_CHECKING:
         SubscriptionSchedulePhaseConfiguration,
         SubscriptionSchedulesResourceDefaultSettings,
         SubscriptionSchedulesResourceDefaultSettingsAutomaticTax,
+        SubscriptionsResourceCollectionDetails,
+        SubscriptionsResourceFailedInvoiceFinalization,
         SubscriptionsResourcePendingUpdate,
+        SubscriptionsResourceRequiresAttention,
         SubscriptionsResourceSubscriptionInvoiceSettings,
         SubscriptionTransferData,
         TaxId,
@@ -598,6 +601,7 @@ if TYPE_CHECKING:
     from .schemas.deleted_price import DeletedPrice
     from .schemas.deleted_product import DeletedProduct
     from .schemas.deleted_tax_id import DeletedTaxId
+    from .schemas.deleted_terminal_reader import DeletedTerminalReader
     from .schemas.destination_details_unimplemented import DestinationDetailsUnimplemented
     from .schemas.discount_source import DiscountSource
     from .schemas.dispute_appeal import DisputeAppeal
@@ -1100,6 +1104,9 @@ if TYPE_CHECKING:
     from .schemas.payment_data import PaymentData
     from .schemas.payment_flows_amount_details import PaymentFlowsAmountDetails
     from .schemas.payment_flows_amount_details_client import PaymentFlowsAmountDetailsClient
+    from .schemas.payment_flows_amount_details_client_line_items import (
+        PaymentFlowsAmountDetailsClientLineItems,
+    )
     from .schemas.payment_flows_amount_details_client_resource_tip import (
         PaymentFlowsAmountDetailsClientResourceTip,
     )
@@ -1764,6 +1771,9 @@ if TYPE_CHECKING:
     from .schemas.payment_method_details_payment_record_wechat_pay import (
         PaymentMethodDetailsPaymentRecordWechatPay,
     )
+    from .schemas.payment_method_details_payment_record_wero import (
+        PaymentMethodDetailsPaymentRecordWero,
+    )
     from .schemas.payment_method_details_payment_record_zip import (
         PaymentMethodDetailsPaymentRecordZip,
     )
@@ -1789,6 +1799,7 @@ if TYPE_CHECKING:
     from .schemas.payment_method_details_upi import PaymentMethodDetailsUpi
     from .schemas.payment_method_details_wechat import PaymentMethodDetailsWechat
     from .schemas.payment_method_details_wechat_pay import PaymentMethodDetailsWechatPay
+    from .schemas.payment_method_details_wero import PaymentMethodDetailsWero
     from .schemas.payment_method_details_zip import PaymentMethodDetailsZip
     from .schemas.payment_method_eps import PaymentMethodEps
     from .schemas.payment_method_fpx import PaymentMethodFpx
@@ -1872,6 +1883,7 @@ if TYPE_CHECKING:
         PaymentMethodOptionsUsBankAccountMandateOptions,
     )
     from .schemas.payment_method_options_wechat_pay import PaymentMethodOptionsWechatPay
+    from .schemas.payment_method_options_wero import PaymentMethodOptionsWero
     from .schemas.payment_method_options_zip import PaymentMethodOptionsZip
     from .schemas.payment_method_oxxo import PaymentMethodOxxo
     from .schemas.payment_method_p24 import PaymentMethodP24
@@ -1900,6 +1912,7 @@ if TYPE_CHECKING:
         PaymentMethodUsBankAccountStatusDetails,
     )
     from .schemas.payment_method_wechat_pay import PaymentMethodWechatPay
+    from .schemas.payment_method_wero import PaymentMethodWero
     from .schemas.payment_method_zip import PaymentMethodZip
     from .schemas.payment_pages_checkout_session_adaptive_pricing import (
         PaymentPagesCheckoutSessionAdaptivePricing,
@@ -2021,6 +2034,12 @@ if TYPE_CHECKING:
     from .schemas.payment_pages_private_card_payment_method_options_resource_restrictions import (
         PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictions,
     )
+    from .schemas.payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources import (
+        PaymentsPrimitivesPaymentRecordsApiResourcePaymentMethodLinkDetailsResourceFundingSources,
+    )
+    from .schemas.payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card import (
+        PaymentsPrimitivesPaymentRecordsApiResourcePaymentMethodLinkDetailsResourceFundingSourcesCard,
+    )
     from .schemas.payments_primitives_payment_records_resource_address import (
         PaymentsPrimitivesPaymentRecordsResourceAddress,
     )
@@ -2130,6 +2149,7 @@ if TYPE_CHECKING:
     from .schemas.platform_earning_fee_source import PlatformEarningFeeSource
     from .schemas.portal_after_expiration import PortalAfterExpiration
     from .schemas.portal_after_expiration_customer_login import PortalAfterExpirationCustomerLogin
+    from .schemas.portal_browser_binding import PortalBrowserBinding
     from .schemas.portal_business_profile import PortalBusinessProfile
     from .schemas.portal_customer_update import PortalCustomerUpdate
     from .schemas.portal_features import PortalFeatures
@@ -2699,11 +2719,32 @@ if TYPE_CHECKING:
     from .schemas.tax_rate_updated import TaxRateUpdated
     from .schemas.tax_settings import TaxSettings
     from .schemas.tax_settings_updated import TaxSettingsUpdated
+    from .schemas.terminal_device_asset_version import TerminalDeviceAssetVersion
+    from .schemas.terminal_device_asset_version_app_review_approved import (
+        TerminalDeviceAssetVersionAppReviewApproved,
+    )
+    from .schemas.terminal_device_asset_version_app_review_rejected import (
+        TerminalDeviceAssetVersionAppReviewRejected,
+    )
+    from .schemas.terminal_device_asset_version_device_asset_version_resource_android_apk import (
+        TerminalDeviceAssetVersionDeviceAssetVersionResourceAndroidApk,
+    )
+    from .schemas.terminal_device_asset_version_device_asset_version_resource_app_review import (
+        TerminalDeviceAssetVersionDeviceAssetVersionResourceAppReview,
+    )
+    from .schemas.terminal_device_deploy_group import TerminalDeviceDeployGroup
     from .schemas.terminal_location import TerminalLocation
+    from .schemas.terminal_preferred_device_assets_v2 import TerminalPreferredDeviceAssetsV2
+    from .schemas.terminal_preferred_device_assets_v2_resource_android_apk import (
+        TerminalPreferredDeviceAssetsV2ResourceAndroidApk,
+    )
     from .schemas.terminal_reader import TerminalReader
     from .schemas.terminal_reader_action_failed import TerminalReaderActionFailed
     from .schemas.terminal_reader_action_succeeded import TerminalReaderActionSucceeded
     from .schemas.terminal_reader_action_updated import TerminalReaderActionUpdated
+    from .schemas.terminal_reader_deployment_deferred import TerminalReaderDeploymentDeferred
+    from .schemas.terminal_reader_deployment_failed import TerminalReaderDeploymentFailed
+    from .schemas.terminal_reader_deployment_succeeded import TerminalReaderDeploymentSucceeded
     from .schemas.terminal_reader_reader_resource_cart import TerminalReaderReaderResourceCart
     from .schemas.terminal_reader_reader_resource_choice import TerminalReaderReaderResourceChoice
     from .schemas.terminal_reader_reader_resource_collect_config import (
@@ -2723,6 +2764,9 @@ if TYPE_CHECKING:
     )
     from .schemas.terminal_reader_reader_resource_custom_text import (
         TerminalReaderReaderResourceCustomText,
+    )
+    from .schemas.terminal_reader_reader_resource_deployment_details import (
+        TerminalReaderReaderResourceDeploymentDetails,
     )
     from .schemas.terminal_reader_reader_resource_email import TerminalReaderReaderResourceEmail
     from .schemas.terminal_reader_reader_resource_file_metadata import (
@@ -2766,6 +2810,9 @@ if TYPE_CHECKING:
     )
     from .schemas.terminal_reader_reader_resource_signature import (
         TerminalReaderReaderResourceSignature,
+    )
+    from .schemas.terminal_reader_reader_resource_software import (
+        TerminalReaderReaderResourceSoftware,
     )
     from .schemas.terminal_reader_reader_resource_text import TerminalReaderReaderResourceText
     from .schemas.terminal_reader_reader_resource_tipping_config import (
@@ -3386,6 +3433,7 @@ __all__ = [
     "DeletedPrice",
     "DeletedProduct",
     "DeletedTaxId",
+    "DeletedTerminalReader",
     "DestinationDetailsUnimplemented",
     "Discount",
     "DiscountSource",
@@ -3733,6 +3781,7 @@ __all__ = [
     "PaymentData",
     "PaymentFlowsAmountDetails",
     "PaymentFlowsAmountDetailsClient",
+    "PaymentFlowsAmountDetailsClientLineItems",
     "PaymentFlowsAmountDetailsClientResourceTip",
     "PaymentFlowsAmountDetailsLineItems",
     "PaymentFlowsAmountDetailsResourceError",
@@ -4035,6 +4084,7 @@ __all__ = [
     "PaymentMethodDetailsPaymentRecordUpi",
     "PaymentMethodDetailsPaymentRecordUsBankAccount",
     "PaymentMethodDetailsPaymentRecordWechatPay",
+    "PaymentMethodDetailsPaymentRecordWero",
     "PaymentMethodDetailsPaymentRecordZip",
     "PaymentMethodDetailsPaynow",
     "PaymentMethodDetailsPaypal",
@@ -4058,6 +4108,7 @@ __all__ = [
     "PaymentMethodDetailsUsBankAccount",
     "PaymentMethodDetailsWechat",
     "PaymentMethodDetailsWechatPay",
+    "PaymentMethodDetailsWero",
     "PaymentMethodDetailsZip",
     "PaymentMethodEps",
     "PaymentMethodFpx",
@@ -4123,6 +4174,7 @@ __all__ = [
     "PaymentMethodOptionsUpi",
     "PaymentMethodOptionsUsBankAccountMandateOptions",
     "PaymentMethodOptionsWechatPay",
+    "PaymentMethodOptionsWero",
     "PaymentMethodOptionsZip",
     "PaymentMethodOxxo",
     "PaymentMethodP24",
@@ -4150,6 +4202,7 @@ __all__ = [
     "PaymentMethodUsBankAccountBlocked",
     "PaymentMethodUsBankAccountStatusDetails",
     "PaymentMethodWechatPay",
+    "PaymentMethodWero",
     "PaymentMethodZip",
     "PaymentPagesCheckoutSessionAdaptivePricing",
     "PaymentPagesCheckoutSessionAfterExpiration",
@@ -4195,6 +4248,8 @@ __all__ = [
     "PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictions",
     "PaymentRecord",
     "PaymentSource",
+    "PaymentsPrimitivesPaymentRecordsApiResourcePaymentMethodLinkDetailsResourceFundingSources",
+    "PaymentsPrimitivesPaymentRecordsApiResourcePaymentMethodLinkDetailsResourceFundingSourcesCard",
     "PaymentsPrimitivesPaymentRecordsResourceAddress",
     "PaymentsPrimitivesPaymentRecordsResourceAmount",
     "PaymentsPrimitivesPaymentRecordsResourceBillingDetails",
@@ -4252,6 +4307,7 @@ __all__ = [
     "PlatformEarningFeeSource",
     "PortalAfterExpiration",
     "PortalAfterExpirationCustomerLogin",
+    "PortalBrowserBinding",
     "PortalBusinessProfile",
     "PortalCustomerUpdate",
     "PortalFeatures",
@@ -4551,12 +4607,15 @@ __all__ = [
     "SubscriptionsResourceBillingSchedulesAppliesTo",
     "SubscriptionsResourceBillingSchedulesBillUntil",
     "SubscriptionsResourceBillingSchedulesBillUntilDuration",
+    "SubscriptionsResourceCollectionDetails",
+    "SubscriptionsResourceFailedInvoiceFinalization",
     "SubscriptionsResourcePauseCollection",
     "SubscriptionsResourcePausedStatusDetailsPublic",
     "SubscriptionsResourcePausedStatusDetailsSubscription",
     "SubscriptionsResourcePaymentMethodOptions",
     "SubscriptionsResourcePaymentSettings",
     "SubscriptionsResourcePendingUpdate",
+    "SubscriptionsResourceRequiresAttention",
     "SubscriptionsResourceStatusDetailsPublic",
     "SubscriptionsResourceSubscriptionInvoiceSettings",
     "SubscriptionsResourceSubscriptionPresentmentDetails",
@@ -4590,11 +4649,22 @@ __all__ = [
     "TaxRateUpdated",
     "TaxSettings",
     "TaxSettingsUpdated",
+    "TerminalDeviceAssetVersion",
+    "TerminalDeviceAssetVersionAppReviewApproved",
+    "TerminalDeviceAssetVersionAppReviewRejected",
+    "TerminalDeviceAssetVersionDeviceAssetVersionResourceAndroidApk",
+    "TerminalDeviceAssetVersionDeviceAssetVersionResourceAppReview",
+    "TerminalDeviceDeployGroup",
     "TerminalLocation",
+    "TerminalPreferredDeviceAssetsV2",
+    "TerminalPreferredDeviceAssetsV2ResourceAndroidApk",
     "TerminalReader",
     "TerminalReaderActionFailed",
     "TerminalReaderActionSucceeded",
     "TerminalReaderActionUpdated",
+    "TerminalReaderDeploymentDeferred",
+    "TerminalReaderDeploymentFailed",
+    "TerminalReaderDeploymentSucceeded",
     "TerminalReaderReaderResourceCart",
     "TerminalReaderReaderResourceChoice",
     "TerminalReaderReaderResourceCollectConfig",
@@ -4603,6 +4673,7 @@ __all__ = [
     "TerminalReaderReaderResourceConfirmConfig",
     "TerminalReaderReaderResourceConfirmPaymentIntentAction",
     "TerminalReaderReaderResourceCustomText",
+    "TerminalReaderReaderResourceDeploymentDetails",
     "TerminalReaderReaderResourceEmail",
     "TerminalReaderReaderResourceFileMetadata",
     "TerminalReaderReaderResourceInput",
@@ -4620,6 +4691,7 @@ __all__ = [
     "TerminalReaderReaderResourceSelection",
     "TerminalReaderReaderResourceSetReaderDisplayAction",
     "TerminalReaderReaderResourceSignature",
+    "TerminalReaderReaderResourceSoftware",
     "TerminalReaderReaderResourceText",
     "TerminalReaderReaderResourceTippingConfig",
     "TerminalReaderReaderResourceToggle",
@@ -5107,6 +5179,7 @@ __getattr__, __dir__ = lazy_exports(
         "DeletedPrice": ".schemas.deleted_price",
         "DeletedProduct": ".schemas.deleted_product",
         "DeletedTaxId": ".schemas.deleted_tax_id",
+        "DeletedTerminalReader": ".schemas.deleted_terminal_reader",
         "DestinationDetailsUnimplemented": ".schemas.destination_details_unimplemented",
         "Discount": ".schemas.account",
         "DiscountSource": ".schemas.discount_source",
@@ -5454,6 +5527,7 @@ __getattr__, __dir__ = lazy_exports(
         "PaymentData": ".schemas.payment_data",
         "PaymentFlowsAmountDetails": ".schemas.payment_flows_amount_details",
         "PaymentFlowsAmountDetailsClient": ".schemas.payment_flows_amount_details_client",
+        "PaymentFlowsAmountDetailsClientLineItems": ".schemas.payment_flows_amount_details_client_line_items",
         "PaymentFlowsAmountDetailsClientResourceTip": ".schemas.payment_flows_amount_details_client_resource_tip",
         "PaymentFlowsAmountDetailsLineItems": ".schemas.payment_flows_amount_details_line_items",
         "PaymentFlowsAmountDetailsResourceError": ".schemas.payment_flows_amount_details_resource_error",
@@ -5756,6 +5830,7 @@ __getattr__, __dir__ = lazy_exports(
         "PaymentMethodDetailsPaymentRecordUpi": ".schemas.payment_method_details_payment_record_upi",
         "PaymentMethodDetailsPaymentRecordUsBankAccount": ".schemas.account",
         "PaymentMethodDetailsPaymentRecordWechatPay": ".schemas.payment_method_details_payment_record_wechat_pay",
+        "PaymentMethodDetailsPaymentRecordWero": ".schemas.payment_method_details_payment_record_wero",
         "PaymentMethodDetailsPaymentRecordZip": ".schemas.payment_method_details_payment_record_zip",
         "PaymentMethodDetailsPaynow": ".schemas.payment_method_details_paynow",
         "PaymentMethodDetailsPaypal": ".schemas.payment_method_details_paypal",
@@ -5779,6 +5854,7 @@ __getattr__, __dir__ = lazy_exports(
         "PaymentMethodDetailsUsBankAccount": ".schemas.account",
         "PaymentMethodDetailsWechat": ".schemas.payment_method_details_wechat",
         "PaymentMethodDetailsWechatPay": ".schemas.payment_method_details_wechat_pay",
+        "PaymentMethodDetailsWero": ".schemas.payment_method_details_wero",
         "PaymentMethodDetailsZip": ".schemas.payment_method_details_zip",
         "PaymentMethodEps": ".schemas.payment_method_eps",
         "PaymentMethodFpx": ".schemas.payment_method_fpx",
@@ -5844,6 +5920,7 @@ __getattr__, __dir__ = lazy_exports(
         "PaymentMethodOptionsUpi": ".schemas.payment_method_options_upi",
         "PaymentMethodOptionsUsBankAccountMandateOptions": ".schemas.payment_method_options_us_bank_account_mandate_options",
         "PaymentMethodOptionsWechatPay": ".schemas.payment_method_options_wechat_pay",
+        "PaymentMethodOptionsWero": ".schemas.payment_method_options_wero",
         "PaymentMethodOptionsZip": ".schemas.payment_method_options_zip",
         "PaymentMethodOxxo": ".schemas.payment_method_oxxo",
         "PaymentMethodP24": ".schemas.payment_method_p24",
@@ -5871,6 +5948,7 @@ __getattr__, __dir__ = lazy_exports(
         "PaymentMethodUsBankAccountBlocked": ".schemas.payment_method_us_bank_account_blocked",
         "PaymentMethodUsBankAccountStatusDetails": ".schemas.payment_method_us_bank_account_status_details",
         "PaymentMethodWechatPay": ".schemas.payment_method_wechat_pay",
+        "PaymentMethodWero": ".schemas.payment_method_wero",
         "PaymentMethodZip": ".schemas.payment_method_zip",
         "PaymentPagesCheckoutSessionAdaptivePricing": ".schemas.payment_pages_checkout_session_adaptive_pricing",
         "PaymentPagesCheckoutSessionAfterExpiration": ".schemas.payment_pages_checkout_session_after_expiration",
@@ -5916,6 +5994,8 @@ __getattr__, __dir__ = lazy_exports(
         "PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictions": ".schemas.payment_pages_private_card_payment_method_options_resource_restrictions",
         "PaymentRecord": ".schemas.account",
         "PaymentSource": ".schemas.account",
+        "PaymentsPrimitivesPaymentRecordsApiResourcePaymentMethodLinkDetailsResourceFundingSources": ".schemas.payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources",
+        "PaymentsPrimitivesPaymentRecordsApiResourcePaymentMethodLinkDetailsResourceFundingSourcesCard": ".schemas.payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card",
         "PaymentsPrimitivesPaymentRecordsResourceAddress": ".schemas.payments_primitives_payment_records_resource_address",
         "PaymentsPrimitivesPaymentRecordsResourceAmount": ".schemas.payments_primitives_payment_records_resource_amount",
         "PaymentsPrimitivesPaymentRecordsResourceBillingDetails": ".schemas.payments_primitives_payment_records_resource_billing_details",
@@ -5973,6 +6053,7 @@ __getattr__, __dir__ = lazy_exports(
         "PlatformEarningFeeSource": ".schemas.platform_earning_fee_source",
         "PortalAfterExpiration": ".schemas.portal_after_expiration",
         "PortalAfterExpirationCustomerLogin": ".schemas.portal_after_expiration_customer_login",
+        "PortalBrowserBinding": ".schemas.portal_browser_binding",
         "PortalBusinessProfile": ".schemas.portal_business_profile",
         "PortalCustomerUpdate": ".schemas.portal_customer_update",
         "PortalFeatures": ".schemas.portal_features",
@@ -6272,12 +6353,15 @@ __getattr__, __dir__ = lazy_exports(
         "SubscriptionsResourceBillingSchedulesAppliesTo": ".schemas.subscriptions_resource_billing_schedules_applies_to",
         "SubscriptionsResourceBillingSchedulesBillUntil": ".schemas.subscriptions_resource_billing_schedules_bill_until",
         "SubscriptionsResourceBillingSchedulesBillUntilDuration": ".schemas.subscriptions_resource_billing_schedules_bill_until_duration",
+        "SubscriptionsResourceCollectionDetails": ".schemas.account",
+        "SubscriptionsResourceFailedInvoiceFinalization": ".schemas.account",
         "SubscriptionsResourcePauseCollection": ".schemas.subscriptions_resource_pause_collection",
         "SubscriptionsResourcePausedStatusDetailsPublic": ".schemas.subscriptions_resource_paused_status_details_public",
         "SubscriptionsResourcePausedStatusDetailsSubscription": ".schemas.subscriptions_resource_paused_status_details_subscription",
         "SubscriptionsResourcePaymentMethodOptions": ".schemas.subscriptions_resource_payment_method_options",
         "SubscriptionsResourcePaymentSettings": ".schemas.subscriptions_resource_payment_settings",
         "SubscriptionsResourcePendingUpdate": ".schemas.account",
+        "SubscriptionsResourceRequiresAttention": ".schemas.account",
         "SubscriptionsResourceStatusDetailsPublic": ".schemas.subscriptions_resource_status_details_public",
         "SubscriptionsResourceSubscriptionInvoiceSettings": ".schemas.account",
         "SubscriptionsResourceSubscriptionPresentmentDetails": ".schemas.subscriptions_resource_subscription_presentment_details",
@@ -6311,11 +6395,22 @@ __getattr__, __dir__ = lazy_exports(
         "TaxRateUpdated": ".schemas.tax_rate_updated",
         "TaxSettings": ".schemas.tax_settings",
         "TaxSettingsUpdated": ".schemas.tax_settings_updated",
+        "TerminalDeviceAssetVersion": ".schemas.terminal_device_asset_version",
+        "TerminalDeviceAssetVersionAppReviewApproved": ".schemas.terminal_device_asset_version_app_review_approved",
+        "TerminalDeviceAssetVersionAppReviewRejected": ".schemas.terminal_device_asset_version_app_review_rejected",
+        "TerminalDeviceAssetVersionDeviceAssetVersionResourceAndroidApk": ".schemas.terminal_device_asset_version_device_asset_version_resource_android_apk",
+        "TerminalDeviceAssetVersionDeviceAssetVersionResourceAppReview": ".schemas.terminal_device_asset_version_device_asset_version_resource_app_review",
+        "TerminalDeviceDeployGroup": ".schemas.terminal_device_deploy_group",
         "TerminalLocation": ".schemas.terminal_location",
+        "TerminalPreferredDeviceAssetsV2": ".schemas.terminal_preferred_device_assets_v2",
+        "TerminalPreferredDeviceAssetsV2ResourceAndroidApk": ".schemas.terminal_preferred_device_assets_v2_resource_android_apk",
         "TerminalReader": ".schemas.terminal_reader",
         "TerminalReaderActionFailed": ".schemas.terminal_reader_action_failed",
         "TerminalReaderActionSucceeded": ".schemas.terminal_reader_action_succeeded",
         "TerminalReaderActionUpdated": ".schemas.terminal_reader_action_updated",
+        "TerminalReaderDeploymentDeferred": ".schemas.terminal_reader_deployment_deferred",
+        "TerminalReaderDeploymentFailed": ".schemas.terminal_reader_deployment_failed",
+        "TerminalReaderDeploymentSucceeded": ".schemas.terminal_reader_deployment_succeeded",
         "TerminalReaderReaderResourceCart": ".schemas.terminal_reader_reader_resource_cart",
         "TerminalReaderReaderResourceChoice": ".schemas.terminal_reader_reader_resource_choice",
         "TerminalReaderReaderResourceCollectConfig": ".schemas.terminal_reader_reader_resource_collect_config",
@@ -6324,6 +6419,7 @@ __getattr__, __dir__ = lazy_exports(
         "TerminalReaderReaderResourceConfirmConfig": ".schemas.terminal_reader_reader_resource_confirm_config",
         "TerminalReaderReaderResourceConfirmPaymentIntentAction": ".schemas.terminal_reader_reader_resource_confirm_payment_intent_action",
         "TerminalReaderReaderResourceCustomText": ".schemas.terminal_reader_reader_resource_custom_text",
+        "TerminalReaderReaderResourceDeploymentDetails": ".schemas.terminal_reader_reader_resource_deployment_details",
         "TerminalReaderReaderResourceEmail": ".schemas.terminal_reader_reader_resource_email",
         "TerminalReaderReaderResourceFileMetadata": ".schemas.terminal_reader_reader_resource_file_metadata",
         "TerminalReaderReaderResourceInput": ".schemas.terminal_reader_reader_resource_input",
@@ -6341,6 +6437,7 @@ __getattr__, __dir__ = lazy_exports(
         "TerminalReaderReaderResourceSelection": ".schemas.terminal_reader_reader_resource_selection",
         "TerminalReaderReaderResourceSetReaderDisplayAction": ".schemas.terminal_reader_reader_resource_set_reader_display_action",
         "TerminalReaderReaderResourceSignature": ".schemas.terminal_reader_reader_resource_signature",
+        "TerminalReaderReaderResourceSoftware": ".schemas.terminal_reader_reader_resource_software",
         "TerminalReaderReaderResourceText": ".schemas.terminal_reader_reader_resource_text",
         "TerminalReaderReaderResourceTippingConfig": ".schemas.terminal_reader_reader_resource_tipping_config",
         "TerminalReaderReaderResourceToggle": ".schemas.terminal_reader_reader_resource_toggle",

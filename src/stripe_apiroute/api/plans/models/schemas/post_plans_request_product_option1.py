@@ -13,8 +13,8 @@ __all__ = ["PostPlansRequestProductOption1"]
 
 class PostPlansRequestProductOption1(BaseModel):
     """The product whose pricing the created plan will represent. This can either be the ID
-    of an existing product, or a dictionary containing fields used to create a [service
-    product](https://docs.stripe.com/api#product_object-type).
+    of an existing product, or a dictionary containing fields used to create a
+    [product](https://docs.stripe.com/api/products/object).
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

@@ -20,7 +20,7 @@ class PostPromotionCodesRequest(BaseModel):
 
     # The customer-facing code. Regardless of case, this code must be unique across all active
     # promotion codes for a specific customer. Valid characters are lower case letters (a-z),
-    # upper case letters (A-Z), digits (0-9), and dashes (-). If left blank, we will generate
+    # upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_). If left blank, we
     code: str | None = None
 
     # The customer who can use this promotion code. If not set, all customers can use the
@@ -35,7 +35,7 @@ class PostPromotionCodesRequest(BaseModel):
     expand: list[str] | None = None
 
     # The timestamp at which this promotion code will expire. If the coupon has specified a
-    # `redeems_by`, then this value cannot be after the coupon's `redeems_by`.
+    # `redeem_by`, then this value cannot be after the coupon's `redeem_by`.
     expires_at: int | None = None
 
     # A positive integer specifying the number of times the promotion code can be redeemed. If

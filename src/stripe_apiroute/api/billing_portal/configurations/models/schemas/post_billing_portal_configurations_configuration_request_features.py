@@ -6,6 +6,9 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
+from .post_billing_portal_configurations_configuration_request_features_browser_binding import (
+    PostBillingPortalConfigurationsConfigurationRequestFeaturesBrowserBinding,
+)
 from .post_billing_portal_configurations_configuration_request_features_customer_update import (
     PostBillingPortalConfigurationsConfigurationRequestFeaturesCustomerUpdate,
 )
@@ -32,6 +35,11 @@ class PostBillingPortalConfigurationsConfigurationRequestFeatures(BaseModel):
     """Information about the features available in the portal."""
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+
+    # Information about binding new portal sessions to their first browser.
+    browser_binding: (
+        PostBillingPortalConfigurationsConfigurationRequestFeaturesBrowserBinding | None
+    ) = None
 
     # Information about updating the customer details in the portal.
     customer_update: (

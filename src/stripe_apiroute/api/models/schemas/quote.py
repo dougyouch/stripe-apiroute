@@ -111,8 +111,8 @@ class Quote(BaseModel):
     # A list of items the customer is being quoted for.
     line_items: QuoteLineItems | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

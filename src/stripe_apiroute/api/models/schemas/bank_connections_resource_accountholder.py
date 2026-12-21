@@ -16,14 +16,14 @@ __all__ = ["BankConnectionsResourceAccountholder"]
 class BankConnectionsResourceAccountholder(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # The ID of the Stripe account that this account belongs to. Only available when
+    # The ID of the Stripe account that is the account holder. Only available when
     # `account_holder.type` is `account`.
     account: str | Account | None = None
 
-    # The ID for an Account representing a customer that this account belongs to. Only available
+    # The ID for an Account representing a customer that is the account holder. Only available
     # when `account_holder.type` is `customer`.
     customer: str | Customer | None = None
     customer_account: str | None = None
 
-    # Type of account holder that this account belongs to.
+    # Type of account holder.
     type_: Literal["account", "customer"] = Field(alias="type")

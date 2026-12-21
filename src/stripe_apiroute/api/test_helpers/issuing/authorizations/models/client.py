@@ -28,7 +28,7 @@ class TestHelpersIssuingAuthorizationsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingAuthorizationsRequest,
     ) -> IssuingAuthorization:
-        """Create a test-mode authorization"""
+        """Create an Authorization in a sandbox"""
         return self._call("create", "IssuingAuthorization", body=body)
 
     def capture(
@@ -37,7 +37,7 @@ class TestHelpersIssuingAuthorizationsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingAuthorizationsAuthorizationCaptureRequest | None = None,
     ) -> IssuingAuthorization:
-        """Capture a test-mode authorization"""
+        """Capture an Authorization in a sandbox"""
         return self._call("capture", "IssuingAuthorization", authorization=authorization, body=body)
 
     def expire(
@@ -46,7 +46,7 @@ class TestHelpersIssuingAuthorizationsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingAuthorizationsAuthorizationExpireRequest | None = None,
     ) -> IssuingAuthorization:
-        """Expire a test-mode authorization"""
+        """Expire an Authorization in a sandbox"""
         return self._call("expire", "IssuingAuthorization", authorization=authorization, body=body)
 
     def finalize_amount(
@@ -55,7 +55,7 @@ class TestHelpersIssuingAuthorizationsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingAuthorizationsAuthorizationFinalizeAmountRequest,
     ) -> IssuingAuthorization:
-        """Finalize a test-mode authorization's amount"""
+        """Finalize an Authorization's amount in a sandbox"""
         return self._call(
             "finalize_amount", "IssuingAuthorization", authorization=authorization, body=body
         )
@@ -75,7 +75,7 @@ class TestHelpersIssuingAuthorizationsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingAuthorizationsAuthorizationIncrementRequest,
     ) -> IssuingAuthorization:
-        """Increment a test-mode authorization"""
+        """Increment an Authorization in a sandbox"""
         return self._call(
             "increment", "IssuingAuthorization", authorization=authorization, body=body
         )
@@ -86,5 +86,5 @@ class TestHelpersIssuingAuthorizationsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingAuthorizationsAuthorizationReverseRequest | None = None,
     ) -> IssuingAuthorization:
-        """Reverse a test-mode authorization"""
+        """Reverse an Authorization in a sandbox"""
         return self._call("reverse", "IssuingAuthorization", authorization=authorization, body=body)

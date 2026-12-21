@@ -153,6 +153,7 @@ class PostCheckoutSessionsRequest(BaseModel):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
         ]
@@ -282,6 +283,7 @@ class PostCheckoutSessionsRequest(BaseModel):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
         ]
@@ -312,6 +314,7 @@ class PostCheckoutSessionsRequest(BaseModel):
     # browser's locale is used.
     locale: (
         Literal[
+            "ar",
             "auto",
             "bg",
             "cs",
@@ -327,6 +330,7 @@ class PostCheckoutSessionsRequest(BaseModel):
             "fil",
             "fr",
             "fr-CA",
+            "he",
             "hi-IN",
             "hr",
             "hu",

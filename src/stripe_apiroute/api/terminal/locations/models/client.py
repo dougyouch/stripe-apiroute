@@ -25,6 +25,7 @@ class TerminalLocationsModels(TypedClient):
     def list(
         self,
         *,
+        device_deploy_group: str | None = None,
         ending_before: str | None = None,
         expand: builtins.list[str] | None = None,
         limit: int | None = None,
@@ -34,6 +35,7 @@ class TerminalLocationsModels(TypedClient):
         return self._call(
             "list",
             "GetTerminalLocationsResponse",
+            device_deploy_group=device_deploy_group,
             ending_before=ending_before,
             expand=expand,
             limit=limit,
@@ -43,6 +45,7 @@ class TerminalLocationsModels(TypedClient):
     def list_all(
         self,
         *,
+        device_deploy_group: str | None = None,
         ending_before: str | None = None,
         expand: builtins.list[str] | None = None,
         limit: int | None = None,
@@ -52,6 +55,7 @@ class TerminalLocationsModels(TypedClient):
         return self._paginate(
             "list_all",
             "TerminalLocation",
+            device_deploy_group=device_deploy_group,
             ending_before=ending_before,
             expand=expand,
             limit=limit,

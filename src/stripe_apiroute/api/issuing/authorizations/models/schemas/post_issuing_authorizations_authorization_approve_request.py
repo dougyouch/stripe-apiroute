@@ -15,8 +15,8 @@ class PostIssuingAuthorizationsAuthorizationApproveRequest(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
     # If the authorization's `pending_request.is_amount_controllable` property is `true`, you
-    # may provide this value to control how much to hold for the authorization. Must be positive
-    # (use [`decline`](https://docs.stripe.com/api/issuing/authorizations/decline) to decline an
+    # may provide this value to approve a lower amount than `pending_request.amount`. Must be
+    # positive (use [`decline`](https://docs.stripe.com/api/issuing/authorizations/decline) to
     amount: int | None = None
 
     # Specifies which fields in the response should be expanded.

@@ -16,6 +16,12 @@ __all__ = ["DisputeEvidenceDetails"]
 class DisputeEvidenceDetails(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
+    # If the dispute was eligible for appeal, whether the appeal was submitted manually, with
+    # Smart Disputes, or not submitted.
+    appeal_method: Literal["manual", "not_applicable", "not_submitted", "smart_disputes"] | None = (
+        None
+    )
+
     # Date by which evidence must be submitted in order to successfully challenge dispute. Will
     # be 0 if the customer's bank or credit card company doesn't allow a response for this
     # particular dispute.

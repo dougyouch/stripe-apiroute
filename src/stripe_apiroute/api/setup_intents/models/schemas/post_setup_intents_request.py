@@ -18,6 +18,7 @@ from .post_setup_intents_request_payment_method_data import PostSetupIntentsRequ
 from .post_setup_intents_request_payment_method_options import (
     PostSetupIntentsRequestPaymentMethodOptions,
 )
+from .post_setup_intents_request_radar_options import PostSetupIntentsRequestRadarOptions
 from .post_setup_intents_request_single_use import PostSetupIntentsRequestSingleUse
 
 __all__ = ["PostSetupIntentsRequest"]
@@ -226,6 +227,7 @@ class PostSetupIntentsRequest(BaseModel):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
         ]
@@ -250,7 +252,7 @@ class PostSetupIntentsRequest(BaseModel):
     # structured format. Individual keys can be unset by posting an empty value to them. All
     metadata: dict[str, str] | None = None
 
-    # The Stripe account ID created for this SetupIntent.
+    # The Stripe account ID for which this SetupIntent is created.
     on_behalf_of: str | None = None
 
     # The ID of a PaymentMethod to attach to this SetupIntent.
@@ -268,6 +270,9 @@ class PostSetupIntentsRequest(BaseModel):
 
     # Payment method-specific configuration for this SetupIntent.
     payment_method_options: PostSetupIntentsRequestPaymentMethodOptions | None = None
+
+    # Options to configure Radar.
+    radar_options: PostSetupIntentsRequestRadarOptions | None = None
 
     # The URL to redirect your customer back to after they authenticate or cancel their payment
     # on the payment method's app or site. To redirect to a mobile application, you can

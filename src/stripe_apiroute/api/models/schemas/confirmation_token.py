@@ -25,6 +25,8 @@ class ConfirmationToken(BaseModel):
     to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
     is successful, values present on the ConfirmationToken are written onto the Intent.
 
+    If unused, the ConfirmationToken expires 12 hours after creation.
+
     To learn more about how to use ConfirmationToken, visit the related guides:
     - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-
     payments-on-the-server)
@@ -38,14 +40,15 @@ class ConfirmationToken(BaseModel):
     created: int
 
     # Time at which this ConfirmationToken expires and can no longer be used to confirm a
-    # PaymentIntent or SetupIntent.
+    # PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after
+    # creation.
     expires_at: int | None
 
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Data used for generating a Mandate.

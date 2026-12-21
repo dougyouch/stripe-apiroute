@@ -30,6 +30,9 @@ from .post_accounts_request_documents_proof_of_address import (
 from .post_accounts_request_documents_proof_of_business_presence import (
     PostAccountsRequestDocumentsProofOfBusinessPresence,
 )
+from .post_accounts_request_documents_proof_of_registration import (
+    PostAccountsRequestDocumentsProofOfRegistration,
+)
 from .post_accounts_request_documents_proof_of_ultimate_beneficial_ownership import (
     PostAccountsRequestDocumentsProofOfUltimateBeneficialOwnership,
 )
@@ -76,6 +79,10 @@ class PostAccountsRequestDocuments(BaseModel):
 
     # One or more documents that demonstrate proof of business presence.
     proof_of_business_presence: PostAccountsRequestDocumentsProofOfBusinessPresence | None = None
+
+    # One or more documents showing the company’s proof of registration with the national
+    # business registry.
+    proof_of_registration: PostAccountsRequestDocumentsProofOfRegistration | None = None
 
     # One or more documents that demonstrate proof of ultimate beneficial ownership.
     proof_of_ultimate_beneficial_ownership: (

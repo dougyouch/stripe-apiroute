@@ -33,7 +33,7 @@ class TestHelpersIssuingAuthorizationsSection(Section):
         *,
         body: dict[str, Any],
     ) -> dict[str, Any]:
-        """Create a test-mode authorization"""
+        """Create an Authorization in a sandbox"""
         ...
 
     @route(
@@ -48,7 +48,7 @@ class TestHelpersIssuingAuthorizationsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Capture a test-mode authorization"""
+        """Capture an Authorization in a sandbox"""
         ...
 
     @route(
@@ -63,7 +63,7 @@ class TestHelpersIssuingAuthorizationsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Expire a test-mode authorization"""
+        """Expire an Authorization in a sandbox"""
         ...
 
     @route(
@@ -78,7 +78,7 @@ class TestHelpersIssuingAuthorizationsSection(Section):
         *,
         body: dict[str, Any],
     ) -> dict[str, Any]:
-        """Finalize a test-mode authorization's amount"""
+        """Finalize an Authorization's amount in a sandbox"""
         ...
 
     @route(
@@ -108,7 +108,7 @@ class TestHelpersIssuingAuthorizationsSection(Section):
         *,
         body: dict[str, Any],
     ) -> dict[str, Any]:
-        """Increment a test-mode authorization"""
+        """Increment an Authorization in a sandbox"""
         ...
 
     @route(
@@ -123,5 +123,5 @@ class TestHelpersIssuingAuthorizationsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Reverse a test-mode authorization"""
+        """Reverse an Authorization in a sandbox"""
         ...

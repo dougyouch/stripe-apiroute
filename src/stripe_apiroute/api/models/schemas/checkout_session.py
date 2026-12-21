@@ -212,14 +212,15 @@ class CheckoutSession(BaseModel):
     # The line items purchased by the customer.
     line_items: CheckoutSessionLineItems | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the
     # browser's locale is used.
     locale: (
         Literal[
+            "ar",
             "auto",
             "bg",
             "cs",
@@ -235,6 +236,7 @@ class CheckoutSession(BaseModel):
             "fil",
             "fr",
             "fr-CA",
+            "he",
             "hi-IN",
             "hr",
             "hu",
@@ -365,7 +367,7 @@ class CheckoutSession(BaseModel):
 
     # Describes the type of transaction being performed by Checkout in order to customize
     # relevant text on the page, such as the submit button. `submit_type` can only be specified
-    # on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+    # on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`, `pay` is
     submit_type: Literal["auto", "book", "donate", "pay", "subscribe"] | None
 
     # The ID of the [Subscription](https://docs.stripe.com/api/subscriptions) for Checkout

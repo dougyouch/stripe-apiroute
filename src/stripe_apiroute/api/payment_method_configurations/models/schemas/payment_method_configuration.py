@@ -93,8 +93,8 @@ class PaymentMethodConfiguration(BaseModel):
     kr_card: PaymentMethodConfigResourcePaymentMethodProperties | None = None
     link: PaymentMethodConfigResourcePaymentMethodProperties | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
     mb_way: PaymentMethodConfigResourcePaymentMethodProperties | None = None
     mobilepay: PaymentMethodConfigResourcePaymentMethodProperties | None = None
@@ -133,4 +133,5 @@ class PaymentMethodConfiguration(BaseModel):
     upi: PaymentMethodConfigResourcePaymentMethodProperties | None = None
     us_bank_account: PaymentMethodConfigResourcePaymentMethodProperties | None = None
     wechat_pay: PaymentMethodConfigResourcePaymentMethodProperties | None = None
+    wero: PaymentMethodConfigResourcePaymentMethodProperties | None = None
     zip: PaymentMethodConfigResourcePaymentMethodProperties | None = None

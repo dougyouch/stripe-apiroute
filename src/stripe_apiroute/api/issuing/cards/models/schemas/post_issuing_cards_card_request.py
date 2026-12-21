@@ -48,6 +48,6 @@ class PostIssuingCardsCardRequest(BaseModel):
     spending_controls: PostIssuingCardsCardRequestSpendingControls | None = None
 
     # Dictates whether authorizations can be approved on this card. May be blocked from
-    # activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If
-    # this card is being canceled because it was lost or stolen, this information should be
+    # activating cards depending on past-due Cardholder requirements. If this card is being
+    # canceled because it was lost or stolen, this information should be provided as
     status: Literal["active", "canceled", "inactive"] | None = None

@@ -82,7 +82,7 @@ class PostInvoicesInvoiceAddLinesRequestLinesItem(BaseModel):
 
     # A list of up to 20 tax amounts for this line item. This can be useful if you calculate
     # taxes on your own or use a third-party to calculate them. You cannot set tax amounts if
-    # any line item has
+    # any line item has [tax_rates](/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates)
     tax_amounts: (
         list[PostInvoicesInvoiceAddLinesRequestLinesItemTaxAmountsOption1Item] | Literal[""] | None
     ) = None

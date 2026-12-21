@@ -14,17 +14,17 @@ class PaymentIntentNextActionPixDisplayQrCode(BaseModel):
 
     # The raw data string used to generate QR code, it should be used together with QR code
     # library.
-    data: str | None = None
+    data: str
 
     # The date (unix timestamp) when the PIX expires.
-    expires_at: int | None = None
+    expires_at: int
 
     # The URL to the hosted pix instructions page, which allows customers to view the pix QR
     # code.
-    hosted_instructions_url: str | None = None
+    hosted_instructions_url: str
 
     # The image_url_png string used to render png QR code
-    image_url_png: str | None = None
+    image_url_png: str
 
     # The image_url_svg string used to render svg QR code
-    image_url_svg: str | None = None
+    image_url_svg: str

@@ -35,8 +35,8 @@ class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetails(BaseModel
     # The authorization code of the payment.
     authorization_code: str | None
 
-    # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`,
-    # `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+    # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`,
+    # `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
     brand: (
         Literal[
             "amex",
@@ -139,7 +139,7 @@ class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetails(BaseModel
     network_transaction_id: str | None
 
     # The transaction type that was passed for an off-session, Merchant-Initiated transaction,
-    # one of `recurring` or `unscheduled`.
+    # one of `recurring`, `unscheduled`, or `installment`.
     stored_credential_usage: Literal["installment", "recurring", "unscheduled"] | None
 
     # Populated if this transaction used 3D Secure authentication.

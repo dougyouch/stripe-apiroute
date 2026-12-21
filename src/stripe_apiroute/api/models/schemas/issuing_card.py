@@ -73,8 +73,8 @@ class IssuingCard(BaseModel):
     # our [documentation](/issuing/controls/lifecycle-controls) for more details.
     lifecycle_controls: IssuingCardLifecycleControls | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

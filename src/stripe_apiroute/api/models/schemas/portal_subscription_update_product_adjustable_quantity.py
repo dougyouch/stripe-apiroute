@@ -12,7 +12,7 @@ __all__ = ["PortalSubscriptionUpdateProductAdjustableQuantity"]
 class PortalSubscriptionUpdateProductAdjustableQuantity(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # If true, the quantity can be adjusted to any non-negative integer.
+    # If true, the quantity can be adjusted to any integer between `minimum` and `maximum`.
     enabled: bool
 
     # The maximum quantity that can be set for the product.

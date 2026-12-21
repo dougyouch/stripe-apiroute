@@ -17,7 +17,8 @@ class TreasuryFinancialAccountsResourceAbaRecord(BaseModel):
     # The name of the person or business that owns the bank account.
     account_holder_name: str
 
-    # The account number.
+    # The account number. If your request doesn't have permission to read full FinancialAccount
+    # credentials, we will redact the account number on read requests.
     account_number: str | None = None
 
     # The last four characters of the account number.
@@ -26,5 +27,6 @@ class TreasuryFinancialAccountsResourceAbaRecord(BaseModel):
     # Name of the bank.
     bank_name: str
 
-    # Routing number for the account.
+    # The routing number for the account. If your request doesn't have permission to read full
+    # FinancialAccount credentials, we will redact the routing number on read requests.
     routing_number: str

@@ -60,9 +60,9 @@ class PostPaymentIntentsIntentCaptureRequest(BaseModel):
         PostPaymentIntentsIntentCaptureRequestPaymentDetailsOption1 | Literal[""] | None
     ) = None
 
-    # Text that appears on the customer's statement as the statement descriptor for a non-card
-    # charge. This value overrides the account's default statement descriptor. For information
-    # about requirements, including the 22-character limit, see [the Statement Descriptor
+    # For a non-card charge, text that appears on the customer's statement as the statement
+    # descriptor. This value overrides the account's default statement descriptor. For
+    # information about requirements, including the 22-character limit, see [the Statement
     statement_descriptor: str | None = None
 
     # Provides information about a card charge. Concatenated to the account's [statement

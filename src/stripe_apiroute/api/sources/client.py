@@ -67,7 +67,7 @@ class SourcesSection(Section):
         limit: Annotated[int | None, Query("limit")] = None,
         starting_after: Annotated[str | None, Query("starting_after")] = None,
     ) -> dict[str, Any]:
-        """List source transactions for a given source."""
+        """List source transactions"""
         ...
 
     @route(
@@ -85,7 +85,7 @@ class SourcesSection(Section):
         limit: Annotated[int | None, Query("limit")] = None,
         starting_after: Annotated[str | None, Query("starting_after")] = None,
     ) -> Iterator[dict[str, Any]]:
-        """List source transactions for a given source.
+        """List source transactions
 
         Iterates the items of every page, requesting each page as iteration reaches it.
         """

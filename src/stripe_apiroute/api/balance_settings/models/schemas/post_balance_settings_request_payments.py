@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 from .post_balance_settings_request_payments_payouts import (
@@ -28,6 +30,10 @@ class PostBalanceSettingsRequestPayments(BaseModel):
 
     # Settings specific to the account's payouts.
     payouts: PostBalanceSettingsRequestPaymentsPayouts | None = None
+
+    # A hash of settlement currencies to update. Each key is an ISO 4217 currency code, and the
+    # value is either `enabled` or `disabled`.
+    settlement_currencies: dict[str, Literal["disabled", "enabled"]] | None = None
 
     # Settings related to the account's balance settlement timing.
     settlement_timing: PostBalanceSettingsRequestPaymentsSettlementTiming | None = None

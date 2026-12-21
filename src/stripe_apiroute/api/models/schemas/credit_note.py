@@ -72,8 +72,8 @@ class CreditNote(BaseModel):
     # Line items that make up the credit note
     lines: CreditNoteLines
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Customer-facing text that appears on the credit note PDF.
@@ -202,8 +202,8 @@ class CustomerBalanceTransaction(BaseModel):
     # The ID of the invoice (if any) related to the transaction.
     invoice: str | Invoice | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

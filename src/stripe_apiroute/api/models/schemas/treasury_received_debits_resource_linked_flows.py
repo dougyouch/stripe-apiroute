@@ -23,7 +23,7 @@ class TreasuryReceivedDebitsResourceLinkedFlows(BaseModel):
     issuing_authorization: str | None
 
     # Set if the ReceivedDebit is also viewable as an [Issuing
-    # Dispute](https://docs.stripe.com/api#issuing_disputes) object.
+    # Transaction](https://docs.stripe.com/api#issuing_transactions) object.
     issuing_transaction: str | None
 
     # Set if the ReceivedDebit was created due to a

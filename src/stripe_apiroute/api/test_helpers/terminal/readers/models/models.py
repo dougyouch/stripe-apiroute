@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from apiroute import lazy_exports
 
 if TYPE_CHECKING:
+    from .....models.schemas.deleted_terminal_reader import DeletedTerminalReader
     from .....models.schemas.terminal_reader import TerminalReader
     from .schemas.post_test_helpers_terminal_readers_reader_present_payment_method_request import (
         PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequest,
@@ -28,6 +29,7 @@ if TYPE_CHECKING:
     )
 
 __all__ = [
+    "DeletedTerminalReader",
     "PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequest",
     "PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequestCard",
     "PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequestCardPresent",
@@ -40,6 +42,7 @@ __all__ = [
 __getattr__, __dir__ = lazy_exports(
     __name__,
     {
+        "DeletedTerminalReader": ".....models.schemas.deleted_terminal_reader",
         "PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequest": ".schemas.post_test_helpers_terminal_readers_reader_present_payment_method_request",
         "PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequestCard": ".schemas.post_test_helpers_terminal_readers_reader_present_payment_method_request_card",
         "PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequestCardPresent": ".schemas.post_test_helpers_terminal_readers_reader_present_payment_method_request_card_present",

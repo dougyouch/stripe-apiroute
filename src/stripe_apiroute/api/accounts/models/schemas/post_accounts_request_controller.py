@@ -31,8 +31,9 @@ class PostAccountsRequestController(BaseModel):
     # Stripe or a Connect application is responsible for them.
     losses: PostAccountsRequestControllerLosses | None = None
 
-    # A value indicating responsibility for collecting updated information when requirements on
-    # the account are due or change. Defaults to `stripe`.
+    # Who collects updated information when the account's requirements are due or change.
+    # Defaults to `stripe`. Setting this to `application` can require you to acknowledge
+    # responsibility for collecting requirements in your [Platform
     requirement_collection: Literal["application", "stripe"] | None = None
 
     # A hash of configuration for Stripe-hosted dashboards.

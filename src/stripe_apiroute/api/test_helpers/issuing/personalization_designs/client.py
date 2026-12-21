@@ -34,7 +34,7 @@ class TestHelpersIssuingPersonalizationDesignsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Activate a testmode personalization design"""
+        """Activate a personalization design in a sandbox"""
         ...
 
     @route(
@@ -49,7 +49,7 @@ class TestHelpersIssuingPersonalizationDesignsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Deactivate a testmode personalization design"""
+        """Deactivate a personalization design in a sandbox"""
         ...
 
     @route(
@@ -64,5 +64,5 @@ class TestHelpersIssuingPersonalizationDesignsSection(Section):
         *,
         body: dict[str, Any],
     ) -> dict[str, Any]:
-        """Reject a testmode personalization design"""
+        """Reject a personalization design in a sandbox"""
         ...

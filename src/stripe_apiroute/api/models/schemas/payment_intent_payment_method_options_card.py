@@ -27,8 +27,9 @@ class PaymentIntentPaymentMethodOptionsCard(BaseModel):
     # Configuration options for setting up an eMandate for cards issued in India.
     mandate_options: PaymentMethodOptionsCardMandateOptions | None
 
-    # Selected network to process this payment intent on. Depends on the available networks of
-    # the card attached to the payment intent. Can be only set confirm-time.
+    # Requested network to process this payment intent on. Depends on the available networks of
+    # the card attached to the payment intent. Can only be set at confirm-time. Adhered on a
+    # best-effort basis and doesn’t guarantee that the payment will process on the requested
     network: (
         Literal[
             "amex",

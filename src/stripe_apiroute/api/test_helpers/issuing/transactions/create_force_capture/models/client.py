@@ -22,5 +22,5 @@ class TestHelpersIssuingTransactionsCreateForceCaptureModels(TypedClient):
         *,
         body: PostTestHelpersIssuingTransactionsCreateForceCaptureRequest,
     ) -> IssuingTransaction:
-        """Create a test-mode force capture"""
+        """Create a force capture in a sandbox"""
         return self._call("create_force_capture", "IssuingTransaction", body=body)

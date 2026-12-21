@@ -60,7 +60,7 @@ class SourcesModels(TypedClient):
         limit: int | None = None,
         starting_after: str | None = None,
     ) -> GetSourcesSourceSourceTransactionsResponse:
-        """List source transactions for a given source."""
+        """List source transactions"""
         return self._call(
             "source_transactions",
             "GetSourcesSourceSourceTransactionsResponse",
@@ -80,7 +80,7 @@ class SourcesModels(TypedClient):
         limit: int | None = None,
         starting_after: str | None = None,
     ) -> Iterator[SourceTransaction]:
-        """List source transactions for a given source."""
+        """List source transactions"""
         return self._paginate(
             "source_transactions_all",
             "SourceTransaction",

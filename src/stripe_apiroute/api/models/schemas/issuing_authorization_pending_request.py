@@ -28,8 +28,8 @@ class IssuingAuthorizationPendingRequest(BaseModel):
     currency: str
 
     # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations
-    # /approve#approve_issuing_authorization-amount) to control how much to hold for the
-    # authorization.
+    # /approve#approve_issuing_authorization-amount) to approve a lower amount than requested.
+    # You can't approve more than the requested amount, except for [fuel dispenser status
     is_amount_controllable: bool
 
     # The amount the merchant is requesting to be authorized in the `merchant_currency`. The

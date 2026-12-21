@@ -167,6 +167,9 @@ from .post_payment_intents_request_payment_method_options_us_bank_account_option
 from .post_payment_intents_request_payment_method_options_wechat_pay_option1 import (
     PostPaymentIntentsRequestPaymentMethodOptionsWechatPayOption1,
 )
+from .post_payment_intents_request_payment_method_options_wero_option1 import (
+    PostPaymentIntentsRequestPaymentMethodOptionsWeroOption1,
+)
 from .post_payment_intents_request_payment_method_options_zip_option1 import (
     PostPaymentIntentsRequestPaymentMethodOptionsZipOption1,
 )
@@ -447,6 +450,10 @@ class PostPaymentIntentsRequestPaymentMethodOptions(BaseModel):
     wechat_pay: (
         PostPaymentIntentsRequestPaymentMethodOptionsWechatPayOption1 | Literal[""] | None
     ) = None
+
+    # If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment
+    # method options.
+    wero: PostPaymentIntentsRequestPaymentMethodOptionsWeroOption1 | Literal[""] | None = None
 
     # If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment
     # method options.

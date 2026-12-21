@@ -9,6 +9,7 @@ from apiroute import TypedClient
 
 if TYPE_CHECKING:
     from .models import (
+        DeletedTerminalReader,
         PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequest,
         PostTestHelpersTerminalReadersReaderSucceedInputCollectionRequest,
         PostTestHelpersTerminalReadersReaderTimeoutInputCollectionRequest,
@@ -24,9 +25,14 @@ class TestHelpersTerminalReadersModels(TypedClient):
         reader: str,
         *,
         body: PostTestHelpersTerminalReadersReaderPresentPaymentMethodRequest | None = None,
-    ) -> TerminalReader:
+    ) -> TerminalReader | DeletedTerminalReader:
         """Simulate presenting a payment method"""
-        return self._call("present_payment_method", "TerminalReader", reader=reader, body=body)
+        return self._call(
+            "present_payment_method",
+            "TerminalReader | DeletedTerminalReader",
+            reader=reader,
+            body=body,
+        )
 
     def succeed_input_collection(
         self,

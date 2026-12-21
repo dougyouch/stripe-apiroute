@@ -53,8 +53,8 @@ class TerminalConfiguration(BaseModel):
     # Whether this Configuration is the default for your account
     is_account_default: bool | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String indicating the name of the Configuration object, set by the user

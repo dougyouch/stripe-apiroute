@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -28,6 +28,12 @@ class TerminalLocation(BaseModel):
     # The ID of a configuration that will be used to customize all readers in this location.
     configuration_overrides: str | None = None
 
+    # A hash with key as device_type, value as ID of a device deploy group.
+    device_deploy_group_details: dict[str, Any] | None = None
+
+    # An array of device deploy groups.
+    device_deploy_groups: list[str] | None = None
+
     # The display name of the location.
     display_name: str
 
@@ -40,8 +46,8 @@ class TerminalLocation(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

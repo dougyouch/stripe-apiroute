@@ -189,6 +189,9 @@ from .post_payment_method_configurations_request_us_bank_account import (
 from .post_payment_method_configurations_request_wechat_pay import (
     PostPaymentMethodConfigurationsRequestWechatPay,
 )
+from .post_payment_method_configurations_request_wero import (
+    PostPaymentMethodConfigurationsRequestWero,
+)
 from .post_payment_method_configurations_request_zip import (
     PostPaymentMethodConfigurationsRequestZip,
 )
@@ -494,6 +497,11 @@ class PostPaymentMethodConfigurationsRequest(BaseModel):
     # users. Chinese consumers can use WeChat Pay to pay for goods and services inside of
     # businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce,
     wechat_pay: PostPaymentMethodConfigurationsRequestWechatPay | None = None
+
+    # Wero is a pan-European payment method that enables secure and instant money transfers
+    # between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero)
+    # payment method.
+    wero: PostPaymentMethodConfigurationsRequestWero | None = None
 
     # Zip gives your customers a way to split purchases over a series of payments. Check this
     # [page](https://docs.stripe.com/payments/zip) for more details like country availability.

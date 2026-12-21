@@ -362,6 +362,7 @@ class PostPaymentIntentsIntentConfirmRequestPaymentMethodData(BaseModel):
         "upi",
         "us_bank_account",
         "wechat_pay",
+        "wero",
         "zip",
     ] = Field(alias="type")
 
@@ -377,6 +378,9 @@ class PostPaymentIntentsIntentConfirmRequestPaymentMethodData(BaseModel):
     # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay
     # payment method.
     wechat_pay: dict[str, Any] | None = None
+
+    # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+    wero: dict[str, Any] | None = None
 
     # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
     zip: dict[str, Any] | None = None

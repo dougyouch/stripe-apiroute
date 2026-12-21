@@ -72,8 +72,8 @@ class Plan(BaseModel):
     # billings. For example, `interval=month` and `interval_count=3` bills every 3 months.
     interval_count: int
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -112,5 +112,5 @@ class Plan(BaseModel):
 
     # Configures how the quantity per period should be determined. Can be either `metered` or
     # `licensed`. `licensed` automatically bills the `quantity` set when adding it to a
-    # subscription. `metered` aggregates the total usage based on usage records. Defaults to
+    # subscription. `metered` bills the total usage reported for the period, such as meter
     usage_type: Literal["licensed", "metered"]

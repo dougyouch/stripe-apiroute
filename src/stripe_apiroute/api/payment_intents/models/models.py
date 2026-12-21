@@ -599,6 +599,9 @@ if TYPE_CHECKING:
     from .schemas.post_payment_intents_intent_confirm_request_payment_method_options_wechat_pay_option1 import (
         PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWechatPayOption1,
     )
+    from .schemas.post_payment_intents_intent_confirm_request_payment_method_options_wero_option1 import (
+        PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWeroOption1,
+    )
     from .schemas.post_payment_intents_intent_confirm_request_payment_method_options_zip_option1 import (
         PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsZipOption1,
     )
@@ -1089,6 +1092,9 @@ if TYPE_CHECKING:
     from .schemas.post_payment_intents_intent_request_payment_method_options_wechat_pay_option1 import (
         PostPaymentIntentsIntentRequestPaymentMethodOptionsWechatPayOption1,
     )
+    from .schemas.post_payment_intents_intent_request_payment_method_options_wero_option1 import (
+        PostPaymentIntentsIntentRequestPaymentMethodOptionsWeroOption1,
+    )
     from .schemas.post_payment_intents_intent_request_payment_method_options_zip_option1 import (
         PostPaymentIntentsIntentRequestPaymentMethodOptionsZipOption1,
     )
@@ -1547,6 +1553,9 @@ if TYPE_CHECKING:
     from .schemas.post_payment_intents_request_payment_method_options_wechat_pay_option1 import (
         PostPaymentIntentsRequestPaymentMethodOptionsWechatPayOption1,
     )
+    from .schemas.post_payment_intents_request_payment_method_options_wero_option1 import (
+        PostPaymentIntentsRequestPaymentMethodOptionsWeroOption1,
+    )
     from .schemas.post_payment_intents_request_payment_method_options_zip_option1 import (
         PostPaymentIntentsRequestPaymentMethodOptionsZipOption1,
     )
@@ -1765,6 +1774,7 @@ __all__ = [
     "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountOption1MandateOptions",
     "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountOption1Networks",
     "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWechatPayOption1",
+    "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWeroOption1",
     "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsZipOption1",
     "PostPaymentIntentsIntentConfirmRequestRadarOptions",
     "PostPaymentIntentsIntentConfirmRequestShippingOption1",
@@ -1929,6 +1939,7 @@ __all__ = [
     "PostPaymentIntentsIntentRequestPaymentMethodOptionsUsBankAccountOption1MandateOptions",
     "PostPaymentIntentsIntentRequestPaymentMethodOptionsUsBankAccountOption1Networks",
     "PostPaymentIntentsIntentRequestPaymentMethodOptionsWechatPayOption1",
+    "PostPaymentIntentsIntentRequestPaymentMethodOptionsWeroOption1",
     "PostPaymentIntentsIntentRequestPaymentMethodOptionsZipOption1",
     "PostPaymentIntentsIntentRequestShippingOption1",
     "PostPaymentIntentsIntentRequestShippingOption1Address",
@@ -2083,6 +2094,7 @@ __all__ = [
     "PostPaymentIntentsRequestPaymentMethodOptionsUsBankAccountOption1MandateOptions",
     "PostPaymentIntentsRequestPaymentMethodOptionsUsBankAccountOption1Networks",
     "PostPaymentIntentsRequestPaymentMethodOptionsWechatPayOption1",
+    "PostPaymentIntentsRequestPaymentMethodOptionsWeroOption1",
     "PostPaymentIntentsRequestPaymentMethodOptionsZipOption1",
     "PostPaymentIntentsRequestRadarOptions",
     "PostPaymentIntentsRequestShipping",
@@ -2294,6 +2306,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountOption1MandateOptions": ".schemas.post_payment_intents_intent_confirm_request_payment_method_options_us_bank_account_option1_mandate_options",
         "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsUsBankAccountOption1Networks": ".schemas.post_payment_intents_intent_confirm_request_payment_method_options_us_bank_account_option1_networks",
         "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWechatPayOption1": ".schemas.post_payment_intents_intent_confirm_request_payment_method_options_wechat_pay_option1",
+        "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWeroOption1": ".schemas.post_payment_intents_intent_confirm_request_payment_method_options_wero_option1",
         "PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsZipOption1": ".schemas.post_payment_intents_intent_confirm_request_payment_method_options_zip_option1",
         "PostPaymentIntentsIntentConfirmRequestRadarOptions": ".schemas.post_payment_intents_intent_confirm_request_radar_options",
         "PostPaymentIntentsIntentConfirmRequestShippingOption1": ".schemas.post_payment_intents_intent_confirm_request_shipping_option1",
@@ -2458,6 +2471,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostPaymentIntentsIntentRequestPaymentMethodOptionsUsBankAccountOption1MandateOptions": ".schemas.post_payment_intents_intent_request_payment_method_options_us_bank_account_option1_mandate_options",
         "PostPaymentIntentsIntentRequestPaymentMethodOptionsUsBankAccountOption1Networks": ".schemas.post_payment_intents_intent_request_payment_method_options_us_bank_account_option1_networks",
         "PostPaymentIntentsIntentRequestPaymentMethodOptionsWechatPayOption1": ".schemas.post_payment_intents_intent_request_payment_method_options_wechat_pay_option1",
+        "PostPaymentIntentsIntentRequestPaymentMethodOptionsWeroOption1": ".schemas.post_payment_intents_intent_request_payment_method_options_wero_option1",
         "PostPaymentIntentsIntentRequestPaymentMethodOptionsZipOption1": ".schemas.post_payment_intents_intent_request_payment_method_options_zip_option1",
         "PostPaymentIntentsIntentRequestShippingOption1": ".schemas.post_payment_intents_intent_request_shipping_option1",
         "PostPaymentIntentsIntentRequestShippingOption1Address": ".schemas.post_payment_intents_intent_request_shipping_option1_address",
@@ -2612,6 +2626,7 @@ __getattr__, __dir__ = lazy_exports(
         "PostPaymentIntentsRequestPaymentMethodOptionsUsBankAccountOption1MandateOptions": ".schemas.post_payment_intents_request_payment_method_options_us_bank_account_option1_mandate_options",
         "PostPaymentIntentsRequestPaymentMethodOptionsUsBankAccountOption1Networks": ".schemas.post_payment_intents_request_payment_method_options_us_bank_account_option1_networks",
         "PostPaymentIntentsRequestPaymentMethodOptionsWechatPayOption1": ".schemas.post_payment_intents_request_payment_method_options_wechat_pay_option1",
+        "PostPaymentIntentsRequestPaymentMethodOptionsWeroOption1": ".schemas.post_payment_intents_request_payment_method_options_wero_option1",
         "PostPaymentIntentsRequestPaymentMethodOptionsZipOption1": ".schemas.post_payment_intents_request_payment_method_options_zip_option1",
         "PostPaymentIntentsRequestRadarOptions": ".schemas.post_payment_intents_request_radar_options",
         "PostPaymentIntentsRequestShipping": ".schemas.post_payment_intents_request_shipping",

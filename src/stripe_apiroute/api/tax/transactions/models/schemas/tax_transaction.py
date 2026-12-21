@@ -29,7 +29,7 @@ class TaxTransaction(BaseModel):
     """A Tax Transaction records the tax collected from or refunded to your customer.
 
     Related guide: [Calculate tax in your custom payment
-    flow](https://docs.stripe.com/tax/custom#tax-transaction)
+    flow](https://docs.stripe.com/tax/payment-intent/custom#tax-transaction)
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
@@ -52,8 +52,8 @@ class TaxTransaction(BaseModel):
     # The tax collected or refunded, by line item.
     line_items: TaxTransactionLineItems | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -79,9 +79,9 @@ class TaxTransaction(BaseModel):
     # The shipping cost details for the transaction.
     shipping_cost: TaxProductResourceTaxTransactionShippingCost | None
 
-    # The calculation uses the tax rules and rates that are in effect at this timestamp. You can
-    # use a date up to 31 days in the past or up to 31 days in the future. If you use a future
-    # date, Stripe doesn't guarantee that the expected tax rules and rate being used match the
+    # The calculation uses the tax rules and rates that are in effect at this timestamp,
+    # expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax
+    # interprets this timestamp in each taxing jurisdiction's timezone to determine the
     tax_date: int
 
     # If `reversal`, this transaction reverses an earlier transaction.

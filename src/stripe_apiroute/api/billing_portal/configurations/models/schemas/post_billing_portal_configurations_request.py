@@ -39,8 +39,8 @@ class PostBillingPortalConfigurationsRequest(BaseModel):
     features: PostBillingPortalConfigurationsRequestFeatures
 
     # The hosted login page for this configuration. Learn more about the portal login page in
-    # our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-
-    # portal#share).
+    # our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-
+    # customer-portal#share).
     login_page: PostBillingPortalConfigurationsRequestLoginPage | None = None
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

@@ -33,7 +33,7 @@ class TestHelpersTerminalReadersSection(Section):
         reader: str,
         *,
         body: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
+    ) -> Any:
         """Simulate presenting a payment method"""
         ...
 

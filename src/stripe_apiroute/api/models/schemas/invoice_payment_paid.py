@@ -18,5 +18,5 @@ class InvoicePaymentPaid(BaseModel):
 
     # Invoice Payments represent payments made against invoices. Invoice Payments can be
     # accessed in two ways: 1. By expanding the `payments` field on the
-    # [Invoice](https://docs.stripe.com/api#invoice) resource. 2. By using the Invoice Payment
+    # [Invoice](/api/invoices/object#invoice_object-payments) resource. 2. By using the Invoice
     object: InvoicePayment

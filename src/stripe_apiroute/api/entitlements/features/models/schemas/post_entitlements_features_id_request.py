@@ -14,8 +14,8 @@ __all__ = ["PostEntitlementsFeaturesIdRequest"]
 class PostEntitlementsFeaturesIdRequest(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # Inactive features cannot be attached to new products and will not be returned from the
-    # features list endpoint.
+    # Inactive features cannot be attached to new products. The features list endpoint returns
+    # them unless you set `archived` to `false`.
     active: bool | None = None
 
     # Specifies which fields in the response should be expanded.

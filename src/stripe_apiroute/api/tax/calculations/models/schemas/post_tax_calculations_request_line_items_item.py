@@ -14,7 +14,7 @@ __all__ = ["PostTaxCalculationsRequestLineItemsItem"]
 class PostTaxCalculationsRequestLineItemsItem(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # A positive integer representing the line item's total price in the [smallest currency
+    # A non-negative integer representing the line item's total price in the [smallest currency
     # unit](https://docs.stripe.com/currencies#minor-units). If `tax_behavior=inclusive`, then
     # this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
     amount: int
@@ -24,8 +24,8 @@ class PostTaxCalculationsRequestLineItemsItem(BaseModel):
     # structured format.
     metadata: dict[str, str] | None = None
 
-    # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-
-    # location-performance), this is required, optional, or not supported.
+    # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required,
+    # optional, or not supported.
     performance_location: str | None = None
 
     # If provided, the product's `tax_code` will be used as the line item's `tax_code`.

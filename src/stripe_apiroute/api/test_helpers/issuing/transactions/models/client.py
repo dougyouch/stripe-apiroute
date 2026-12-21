@@ -23,5 +23,5 @@ class TestHelpersIssuingTransactionsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingTransactionsTransactionRefundRequest | None = None,
     ) -> IssuingTransaction:
-        """Refund a test-mode transaction"""
+        """Refund a transaction in a sandbox"""
         return self._call("refund", "IssuingTransaction", transaction=transaction, body=body)

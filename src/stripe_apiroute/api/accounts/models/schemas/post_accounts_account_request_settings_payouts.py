@@ -24,8 +24,8 @@ class PostAccountsAccountRequestSettingsPayouts(BaseModel):
     debit_negative_balances: bool | None = None
 
     # Details on when funds from charges are available, and when they are paid out to an
-    # external account. For details, see our [Setting Bank and Debit Card
-    # Payouts](/connect/bank-transfers#payout-information) documentation.
+    # external account. For details, see [Manage payout schedule](/connect/manage-payout-
+    # schedule).
     schedule: PostAccountsAccountRequestSettingsPayoutsSchedule | None = None
 
     # The text that appears on the bank account statement for payouts. If not set, this defaults

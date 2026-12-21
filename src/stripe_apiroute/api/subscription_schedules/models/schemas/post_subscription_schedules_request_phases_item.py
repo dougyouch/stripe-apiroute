@@ -131,6 +131,6 @@ class PostSubscriptionSchedulesRequestPhasesItem(BaseModel):
     # for any fees.
     trial: bool | None = None
 
-    # Sets the phase to trialing from the start date to this date. Must be before the phase end
-    # date, can not be combined with `trial`
+    # Sets the phase to trialing from the start date to this date. Must be on or before the
+    # phase end date, can not be combined with `trial`
     trial_end: int | None = None

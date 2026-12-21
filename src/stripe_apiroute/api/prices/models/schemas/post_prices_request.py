@@ -68,8 +68,8 @@ class PostPricesRequest(BaseModel):
     recurring: PostPricesRequestRecurring | None = None
 
     # Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-
-    # categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in
-    # the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or
+    # codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings.
+    # Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of
     tax_behavior: Literal["exclusive", "inclusive", "unspecified"] | None = None
 
     # Each element represents a pricing tier. This parameter requires `billing_scheme` to be set

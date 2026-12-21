@@ -13,8 +13,8 @@ __all__ = ["PostBalanceSettingsRequestPaymentsPayoutsSchedule"]
 
 class PostBalanceSettingsRequestPaymentsPayoutsSchedule(BaseModel):
     """Details on when funds from charges are available, and when they are paid out to an
-    external account. For details, see our [Setting Bank and Debit Card
-    Payouts](/connect/bank-transfers#payout-information) documentation.
+    external account. For details, see [Manage payout schedule](/connect/manage-payout-
+    schedule).
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

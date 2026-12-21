@@ -6,6 +6,10 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
+from .payments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources import (
+    PaymentsPrimitivesPaymentRecordsApiResourcePaymentMethodLinkDetailsResourceFundingSources,
+)
+
 __all__ = ["PaymentMethodDetailsPaymentRecordLink"]
 
 
@@ -19,3 +23,11 @@ class PaymentMethodDetailsPaymentRecordLink(BaseModel):
     # The [funding source group code](https://docs.stripe.com/payments/link/link-payment-
     # methods) applied to this Link payment at confirmation time.
     funding_source_group: str | None = None
+
+    # The underlying funding sources used to fund the Link payment.
+    funding_sources: (
+        list[
+            PaymentsPrimitivesPaymentRecordsApiResourcePaymentMethodLinkDetailsResourceFundingSources
+        ]
+        | None
+    ) = None

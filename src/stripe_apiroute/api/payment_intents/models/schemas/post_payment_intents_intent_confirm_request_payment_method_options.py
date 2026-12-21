@@ -167,6 +167,9 @@ from .post_payment_intents_intent_confirm_request_payment_method_options_us_bank
 from .post_payment_intents_intent_confirm_request_payment_method_options_wechat_pay_option1 import (
     PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWechatPayOption1,
 )
+from .post_payment_intents_intent_confirm_request_payment_method_options_wero_option1 import (
+    PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWeroOption1,
+)
 from .post_payment_intents_intent_confirm_request_payment_method_options_zip_option1 import (
     PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsZipOption1,
 )
@@ -560,6 +563,12 @@ class PostPaymentIntentsIntentConfirmRequestPaymentMethodOptions(BaseModel):
         PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWechatPayOption1
         | Literal[""]
         | None
+    ) = None
+
+    # If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment
+    # method options.
+    wero: (
+        PostPaymentIntentsIntentConfirmRequestPaymentMethodOptionsWeroOption1 | Literal[""] | None
     ) = None
 
     # If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment

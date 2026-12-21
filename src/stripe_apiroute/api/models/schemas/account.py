@@ -40,8 +40,10 @@ SubscriptionAutomaticTax, SubscriptionItem, SubscriptionItems, SubscriptionSched
 SubscriptionScheduleAddInvoiceItem, SubscriptionScheduleConfigurationItem,
 SubscriptionSchedulePhaseConfiguration, SubscriptionSchedulesResourceDefaultSettings,
 SubscriptionSchedulesResourceDefaultSettingsAutomaticTax, SubscriptionTransferData,
-SubscriptionsResourcePendingUpdate, SubscriptionsResourceSubscriptionInvoiceSettings,
-TaxIDsOwner, TaxId, Topup, Transfer, TransferData, TransferReversal, TransferReversals.
+SubscriptionsResourceCollectionDetails, SubscriptionsResourceFailedInvoiceFinalization,
+SubscriptionsResourcePendingUpdate, SubscriptionsResourceRequiresAttention,
+SubscriptionsResourceSubscriptionInvoiceSettings, TaxIDsOwner, TaxId, Topup, Transfer,
+TransferData, TransferReversal, TransferReversals.
 """
 
 from __future__ import annotations
@@ -325,6 +327,7 @@ from .payment_method_details_payment_record_upi import PaymentMethodDetailsPayme
 from .payment_method_details_payment_record_wechat_pay import (
     PaymentMethodDetailsPaymentRecordWechatPay,
 )
+from .payment_method_details_payment_record_wero import PaymentMethodDetailsPaymentRecordWero
 from .payment_method_details_payment_record_zip import PaymentMethodDetailsPaymentRecordZip
 from .payment_method_details_paynow import PaymentMethodDetailsPaynow
 from .payment_method_details_paypal import PaymentMethodDetailsPaypal
@@ -346,6 +349,7 @@ from .payment_method_details_twint import PaymentMethodDetailsTwint
 from .payment_method_details_upi import PaymentMethodDetailsUpi
 from .payment_method_details_wechat import PaymentMethodDetailsWechat
 from .payment_method_details_wechat_pay import PaymentMethodDetailsWechatPay
+from .payment_method_details_wero import PaymentMethodDetailsWero
 from .payment_method_details_zip import PaymentMethodDetailsZip
 from .payment_method_eps import PaymentMethodEps
 from .payment_method_fpx import PaymentMethodFpx
@@ -385,6 +389,7 @@ from .payment_method_twint import PaymentMethodTwint
 from .payment_method_upi import PaymentMethodUpi
 from .payment_method_us_bank_account import PaymentMethodUsBankAccount
 from .payment_method_wechat_pay import PaymentMethodWechatPay
+from .payment_method_wero import PaymentMethodWero
 from .payment_method_zip import PaymentMethodZip
 from .payments_primitives_payment_records_resource_amount import (
     PaymentsPrimitivesPaymentRecordsResourceAmount,
@@ -597,7 +602,10 @@ __all__ = [
     "SubscriptionSchedulesResourceDefaultSettings",
     "SubscriptionSchedulesResourceDefaultSettingsAutomaticTax",
     "SubscriptionTransferData",
+    "SubscriptionsResourceCollectionDetails",
+    "SubscriptionsResourceFailedInvoiceFinalization",
     "SubscriptionsResourcePendingUpdate",
+    "SubscriptionsResourceRequiresAttention",
     "SubscriptionsResourceSubscriptionInvoiceSettings",
     "TaxIDsOwner",
     "TaxId",
@@ -614,8 +622,9 @@ class Account(BaseModel):
     in place of /v1/accounts and /v1/customers to represent a user.
 
     This is an object representing a Stripe account. You can retrieve it to see
-    properties on the account like its current requirements or if the account is
-    enabled to make live charges or receive payouts.
+    properties on the account like whether the account is enabled to make live charges
+    or receive payouts. Connect platforms can also retrieve a connected account to see
+    its current requirements.
 
     For accounts where
     [controller.requirement_collection](/api/accounts/object#account_object-controller-
@@ -798,6 +807,7 @@ class ApiErrors(BaseModel):
             "bank_account_unusable",
             "bank_account_unverified",
             "bank_account_verification_failed",
+            "billing_cycle_anchor_invalid_timestamp",
             "billing_invalid_mandate",
             "bitcoin_upgrade_required",
             "capability_not_active",
@@ -1086,8 +1096,8 @@ class ApplicationFee(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -1412,8 +1422,8 @@ class BillingCreditBalanceTransaction(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -1427,8 +1437,8 @@ class BillingCreditBalanceTransaction(BaseModel):
 
 
 class BillingCreditGrant(BaseModel):
-    """A credit grant is an API resource that documents the allocation of some billing
-    credits to a customer.
+    """A credit grant is an API resource that documents the allocation of billing credits to
+    a customer you invoice for a metered subscription.
 
     Related guide: [Billing credits](https://docs.stripe.com/billing/subscriptions/usage-
     based/billing-credits)
@@ -1461,8 +1471,8 @@ class BillingCreditGrant(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -1765,8 +1775,8 @@ class Charge(BaseModel):
     id: str
     level3: Level3 | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -1923,8 +1933,8 @@ class ConnectCollectionTransfer(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -2002,8 +2012,8 @@ class Customer(BaseModel):
     invoice_prefix: str | None = None
     invoice_settings: InvoiceSettingCustomerSetting | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -2141,8 +2151,8 @@ class CustomerCashBalanceTransaction(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The amount by which the cash balance changed, represented in the [smallest currency
@@ -2413,8 +2423,8 @@ class Dispute(BaseModel):
     # this dispute.
     is_charge_refundable: bool
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -2732,8 +2742,8 @@ class Invoice(BaseModel):
     # subscription items in reverse chronological order, and (3) invoice items added after
     lines: InvoiceLines
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -2804,7 +2814,7 @@ class Invoice(BaseModel):
     statement_descriptor: str | None
 
     # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`.
-    # [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    # [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     status: Literal["draft", "open", "paid", "uncollectible", "void"] | None
     status_details: InvoicesResourceStatusDetails | None = None
     status_transitions: InvoicesResourceStatusTransitions
@@ -2875,7 +2885,7 @@ class InvoicePayment(BaseModel):
     """Invoice Payments represent payments made against invoices. Invoice Payments can
     be accessed in two ways:
     1. By expanding the `payments` field on the
-    [Invoice](https://docs.stripe.com/api#invoice) resource.
+    [Invoice](/api/invoices/object#invoice_object-payments) resource.
     2. By using the Invoice Payment retrieve and list endpoints.
 
     Invoice Payments include the mapping between payment objects, such as Payment Intent,
@@ -2913,8 +2923,8 @@ class InvoicePayment(BaseModel):
     # with the default payment can’t be edited or canceled directly.
     is_default: bool
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -2976,7 +2986,7 @@ class InvoiceSettingSubscriptionSchedulePhaseSetting(BaseModel):
 
     # Number of days within which a customer must pay invoices generated by this subscription
     # schedule. This value will be `null` for subscription schedules where
-    # `billing=charge_automatically`.
+    # `collection_method=charge_automatically`.
     days_until_due: int | None
 
     # An arbitrary string attached to the object. Often useful for displaying to users.
@@ -3002,7 +3012,7 @@ class InvoiceSettingSubscriptionScheduleSetting(BaseModel):
 
     # Number of days within which a customer must pay invoices generated by this subscription
     # schedule. This value will be `null` for subscription schedules where
-    # `billing=charge_automatically`.
+    # `collection_method=charge_automatically`.
     days_until_due: int | None
 
     # An arbitrary string attached to the object. Often useful for displaying to users.
@@ -3123,8 +3133,8 @@ class IssuingAuthorization(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The total amount that was authorized or rejected. This amount is in the
@@ -3213,8 +3223,8 @@ class IssuingDispute(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The enum that describes the dispute loss outcome. If the dispute is not lost, this field
@@ -3313,8 +3323,8 @@ class IssuingTransaction(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The amount that the merchant will receive, denominated in `merchant_currency` and in the
@@ -3395,13 +3405,13 @@ class LineItem(BaseModel):
     # The ID of the invoice that contains this line item.
     invoice: str | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
     # object. This can be useful for storing additional information about the object in a
-    # structured format. Note that for line items with `type=subscription`, `metadata` reflects
+    # structured format. Note that for line items whose `parent.type` is
     metadata: dict[str, str]
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -3447,8 +3457,8 @@ class Mandate(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
     multi_use: MandateMultiUse | None = None
 
@@ -3732,6 +3742,7 @@ class PaymentIntent(BaseModel):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
         ]
@@ -3750,8 +3761,8 @@ class PaymentIntent(BaseModel):
     # PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
     latest_charge: str | Charge | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Settings for Managed Payments.
@@ -3833,7 +3844,7 @@ class PaymentIntent(BaseModel):
 
     # Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`,
     # `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more
-    # about each PaymentIntent [status](https://docs.stripe.com/payments/intents#intent-
+    # about each PaymentIntent
     status: Literal[
         "canceled",
         "processing",
@@ -3914,8 +3925,8 @@ class PaymentMethod(BaseModel):
     kr_card: PaymentMethodKrCard | None = None
     link: PaymentMethodLink | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
     mb_way: PaymentMethodMbWay | None = None
 
@@ -4017,11 +4028,13 @@ class PaymentMethod(BaseModel):
         "upi",
         "us_bank_account",
         "wechat_pay",
+        "wero",
         "zip",
     ] = Field(alias="type")
     upi: PaymentMethodUpi | None = None
     us_bank_account: PaymentMethodUsBankAccount | None = None
     wechat_pay: PaymentMethodWechatPay | None = None
+    wero: PaymentMethodWero | None = None
     zip: PaymentMethodZip | None = None
 
 
@@ -4171,6 +4184,7 @@ class PaymentMethodDetails(BaseModel):
     us_bank_account: PaymentMethodDetailsUsBankAccount | None = None
     wechat: PaymentMethodDetailsWechat | None = None
     wechat_pay: PaymentMethodDetailsWechatPay | None = None
+    wero: PaymentMethodDetailsWero | None = None
     zip: PaymentMethodDetailsZip | None = None
 
 
@@ -4715,8 +4729,8 @@ class PaymentRecord(BaseModel):
     # ID of the latest Payment Attempt Record attached to this Payment Record.
     latest_payment_attempt_record: str | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -4825,6 +4839,7 @@ class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetails(BaseModel):
     us_bank_account: PaymentMethodDetailsPaymentRecordUsBankAccount | None = None
     wechat: PaymentMethodDetailsWechat | None = None
     wechat_pay: PaymentMethodDetailsPaymentRecordWechatPay | None = None
+    wero: PaymentMethodDetailsPaymentRecordWero | None = None
     zip: PaymentMethodDetailsPaymentRecordZip | None = None
 
 
@@ -4896,8 +4911,8 @@ class Payout(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -4966,7 +4981,7 @@ class PromotionCode(BaseModel):
 
     # The customer-facing code. Regardless of case, this code must be unique across all active
     # promotion codes for each customer. Valid characters are lower case letters (a-z), upper
-    # case letters (A-Z), digits (0-9), and dashes (-).
+    # case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
     code: str
 
     # Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -4984,8 +4999,8 @@ class PromotionCode(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Maximum number of times this promotion code can be redeemed.
@@ -5153,8 +5168,8 @@ class Review(BaseModel):
     # to determine a specific address.
     ip_address_location: RadarReviewResourceLocation | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -5243,8 +5258,8 @@ class SetupAttempt(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -5469,7 +5484,8 @@ class SetupIntent(BaseModel):
     Create a SetupIntent when you're ready to collect your customer's payment credentials.
     Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
     The SetupIntent transitions through multiple
-    [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+    [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it
+    guides
     you through the setup process.
 
     Successful SetupIntents result in payment credentials that are optimized for future
@@ -5701,6 +5717,7 @@ class SetupIntent(BaseModel):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
         ]
@@ -5721,8 +5738,8 @@ class SetupIntent(BaseModel):
     # The most recent SetupAttempt for this SetupIntent.
     latest_attempt: str | SetupAttempt | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
     managed_payments: SmorResourceManagedPayments | None = None
 
@@ -5767,8 +5784,8 @@ class SetupIntent(BaseModel):
     # ID of the single_use Mandate generated by the SetupIntent.
     single_use_mandate: str | Mandate | None
 
-    # [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent,
-    # one of `requires_payment_method`, `requires_confirmation`, `requires_action`,
+    # [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this
+    # SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`,
     # `processing`, `canceled`, or `succeeded`.
     status: Literal[
         "canceled",
@@ -5862,6 +5879,9 @@ class Subscription(BaseModel):
     # Details about why this subscription was cancelled
     cancellation_details: CancellationDetails | None
 
+    # Details about collection issues that require attention on this subscription.
+    collection_details: SubscriptionsResourceCollectionDetails | None = None
+
     # Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will
     # attempt to pay this subscription at the end of the cycle using the default source attached
     # to the customer. When sending an invoice, Stripe will email your customer an invoice with
@@ -5921,8 +5941,8 @@ class Subscription(BaseModel):
     # when it cycles or is updated).
     latest_invoice: str | Invoice | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Settings for Managed Payments for this Subscription and resulting
@@ -6154,8 +6174,8 @@ class SubscriptionSchedule(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -6416,6 +6436,27 @@ class SubscriptionTransferData(BaseModel):
     destination: str | Account
 
 
+class SubscriptionsResourceCollectionDetails(BaseModel):
+    """Details about collection issues on the subscription."""
+
+    model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+
+    # Information about a collection issue requiring attention, if any.
+    requires_attention: SubscriptionsResourceRequiresAttention | None
+
+
+class SubscriptionsResourceFailedInvoiceFinalization(BaseModel):
+    """The invoice whose finalization failed and when it failed."""
+
+    model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+
+    # Unix timestamp in seconds when the invoice failed finalization.
+    failed_at: int
+
+    # ID of the invoice that failed finalization.
+    invoice: str | Invoice
+
+
 class SubscriptionsResourcePendingUpdate(BaseModel):
     """Pending Updates store the changes pending from a previous update that will be applied
     to the Subscription upon successful payment.
@@ -6461,6 +6502,18 @@ class SubscriptionsResourcePendingUpdate(BaseModel):
     # `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag
     # to `true` together with `trial_end` is not allowed. See [Using trial periods on
     trial_from_plan: bool | None
+
+
+class SubscriptionsResourceRequiresAttention(BaseModel):
+    """The collection issue that requires attention."""
+
+    model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+
+    # The invoice whose finalization failed and when it failed.
+    failed_invoice_finalization: SubscriptionsResourceFailedInvoiceFinalization
+
+    # Reason collection requires attention.
+    reason: Literal["failed_invoice_finalization"]
 
 
 class SubscriptionsResourceSubscriptionInvoiceSettings(BaseModel):
@@ -6527,8 +6580,8 @@ class TaxId(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -6731,8 +6784,8 @@ class Topup(BaseModel):
     # Indicates whether the top-up was initiated by Stripe or by the user.
     initiated_by: Literal["stripe", "user"] | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -6812,8 +6865,8 @@ class Transfer(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

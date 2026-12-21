@@ -126,8 +126,8 @@ class TreasuryCreditReversal(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -188,8 +188,8 @@ class TreasuryDebitReversal(BaseModel):
     # Other flows linked to a DebitReversal.
     linked_flows: TreasuryReceivedDebitsResourceDebitReversalLinkedFlows | None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -265,8 +265,8 @@ class TreasuryInboundTransfer(BaseModel):
     id: str
     linked_flows: TreasuryInboundTransfersResourceInboundTransferResourceLinkedFlows
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -316,7 +316,7 @@ class TreasuryOutboundPayment(BaseModel):
 
     Simulate OutboundPayment state changes with the
     `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be
-    called on test mode objects.
+    called on objects in a sandbox.
 
     Related guide: [Moving money with Treasury using OutboundPayment
     objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-
@@ -369,8 +369,8 @@ class TreasuryOutboundPayment(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -442,7 +442,7 @@ class TreasuryOutboundTransfer(BaseModel):
 
     Simulate OutboundTransfer state changes with the
     `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be
-    called on test mode objects.
+    called on objects in a sandbox.
 
     Related guide: [Moving money with Treasury using OutboundTransfer
     objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-
@@ -485,8 +485,8 @@ class TreasuryOutboundTransfer(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
@@ -590,8 +590,8 @@ class TreasuryReceivedCredit(BaseModel):
     )
     linked_flows: TreasuryReceivedCreditsResourceLinkedFlows
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The rails used to send the funds.
@@ -721,8 +721,8 @@ class TreasuryReceivedDebit(BaseModel):
     ) = None
     linked_flows: TreasuryReceivedDebitsResourceLinkedFlows
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # The network used for the ReceivedDebit.
@@ -801,8 +801,8 @@ class TreasuryTransaction(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.
@@ -885,8 +885,8 @@ class TreasuryTransactionEntry(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # String representing the object's type. Objects of the same type share the same value.

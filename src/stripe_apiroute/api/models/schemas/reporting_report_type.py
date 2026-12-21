@@ -19,8 +19,7 @@ class ReportingReportType(BaseModel):
     documentation](https://docs.stripe.com/reporting/statements/api)
     for those Report Type IDs, along with required and optional parameters.
 
-    Note that certain report types can only be run based on your live-mode data (not test-
-    mode
+    Certain report types can only be run based on your live-mode data (not sandbox
     data), and will error when queried without a [live-mode API
     key](https://docs.stripe.com/keys#test-live-modes).
     """
@@ -43,8 +42,8 @@ class ReportingReportType(BaseModel):
     # report-types), such as `balance.summary.1`.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Human-readable name of the Report Type

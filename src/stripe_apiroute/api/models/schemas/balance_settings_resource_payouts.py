@@ -31,8 +31,8 @@ class BalanceSettingsResourcePayouts(BaseModel):
     minimum_balance_by_currency: dict[str, int] | None
 
     # Details on when funds from charges are available, and when they are paid out to an
-    # external account. See our [Setting Bank and Debit Card
-    # Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation
+    # external account. For details, see [Manage payout
+    # schedule](https://docs.stripe.com/connect/manage-payout-schedule).
     schedule: BalanceSettingsResourcePayoutSchedule | None
 
     # The text that appears on the bank account statement for payouts. If not set, this defaults

@@ -45,5 +45,5 @@ class TestHelpersIssuingTransactionsSection(Section):
         *,
         body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Refund a test-mode transaction"""
+        """Refund a transaction in a sandbox"""
         ...

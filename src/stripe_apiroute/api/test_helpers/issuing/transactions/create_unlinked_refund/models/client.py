@@ -22,5 +22,5 @@ class TestHelpersIssuingTransactionsCreateUnlinkedRefundModels(TypedClient):
         *,
         body: PostTestHelpersIssuingTransactionsCreateUnlinkedRefundRequest,
     ) -> IssuingTransaction:
-        """Create a test-mode unlinked refund"""
+        """Create an unlinked refund in a sandbox"""
         return self._call("create_unlinked_refund", "IssuingTransaction", body=body)

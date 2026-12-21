@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 from .post_radar_payment_evaluations_request_client_device_metadata_details import (
@@ -40,3 +42,19 @@ class PostRadarPaymentEvaluationsRequest(BaseModel):
 
     # Details about the payment.
     payment_details: PostRadarPaymentEvaluationsRequestPaymentDetails
+
+    # The signals to return in the Payment Evaluation response. Must include
+    # `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are
+    # `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
+    requested_signals: (
+        list[
+            Literal[
+                "bot",
+                "card_testing",
+                "early_fraud_warning",
+                "fraudulent_dispute",
+                "fraudulent_payment",
+            ]
+        ]
+        | None
+    ) = None

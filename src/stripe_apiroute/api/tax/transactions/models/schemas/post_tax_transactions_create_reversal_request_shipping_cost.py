@@ -15,9 +15,9 @@ class PostTaxTransactionsCreateReversalRequestShippingCost(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
     # The amount to reverse, in the [smallest currency
-    # unit](https://docs.stripe.com/currencies#minor-units) in negative.
+    # unit](https://docs.stripe.com/currencies#minor-units), as a negative integer or zero.
     amount: int
 
     # The amount of tax to reverse, in the [smallest currency
-    # unit](https://docs.stripe.com/currencies#minor-units) in negative.
+    # unit](https://docs.stripe.com/currencies#minor-units), as a negative integer or zero.
     amount_tax: int

@@ -10,10 +10,9 @@ __all__ = ["PostPaymentRecordsIdReportRefundRequestAmount"]
 
 
 class PostPaymentRecordsIdReportRefundRequestAmount(BaseModel):
-    """A positive integer in the [smallest currency
-    unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this
-    payment to refund. Can refund only up to the remaining, unrefunded amount of the
-    payment.
+    """The amount to refund, as an object with `currency` and a positive integer `value` in
+    the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Can
+    refund only up to the remaining, unrefunded amount of the payment.
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

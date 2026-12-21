@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 from .balance_settings_resource_payouts import BalanceSettingsResourcePayouts
@@ -20,6 +22,15 @@ class BalanceSettingsResourcePayments(BaseModel):
     # details. The default value is `false` when
     debit_negative_balances: bool | None
 
+    # The default settlement currency for the account.
+    default_settlement_currency: str
+
     # Settings specific to the account's payouts.
     payouts: BalanceSettingsResourcePayouts | None
+
+    # A hash of settlement currencies and their states. Each key is an ISO 4217 currency code,
+    # and the value is one of `enabled`, `disabled`, or `restricted_by_application`.
+    settlement_currencies: (
+        dict[str, Literal["disabled", "enabled", "restricted_by_application"]] | None
+    )
     settlement_timing: BalanceSettingsResourceSettlementTiming

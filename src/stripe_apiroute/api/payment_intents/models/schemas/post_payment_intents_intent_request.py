@@ -235,6 +235,7 @@ class PostPaymentIntentsIntentRequest(BaseModel):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
         ]

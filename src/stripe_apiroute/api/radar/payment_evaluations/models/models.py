@@ -7,6 +7,9 @@ from typing import TYPE_CHECKING
 from apiroute import lazy_exports
 
 if TYPE_CHECKING:
+    from .schemas.insights_resources_payment_evaluation_additional_details import (
+        InsightsResourcesPaymentEvaluationAdditionalDetails,
+    )
     from .schemas.insights_resources_payment_evaluation_address import (
         InsightsResourcesPaymentEvaluationAddress,
     )
@@ -36,6 +39,9 @@ if TYPE_CHECKING:
     )
     from .schemas.insights_resources_payment_evaluation_money_movement_details import (
         InsightsResourcesPaymentEvaluationMoneyMovementDetails,
+    )
+    from .schemas.insights_resources_payment_evaluation_name_verification import (
+        InsightsResourcesPaymentEvaluationNameVerification,
     )
     from .schemas.insights_resources_payment_evaluation_outcome import (
         InsightsResourcesPaymentEvaluationOutcome,
@@ -113,6 +119,7 @@ if TYPE_CHECKING:
     from .schemas.radar_payment_evaluation import RadarPaymentEvaluation
 
 __all__ = [
+    "InsightsResourcesPaymentEvaluationAdditionalDetails",
     "InsightsResourcesPaymentEvaluationAddress",
     "InsightsResourcesPaymentEvaluationBillingDetails",
     "InsightsResourcesPaymentEvaluationClientDeviceMetadata",
@@ -123,6 +130,7 @@ __all__ = [
     "InsightsResourcesPaymentEvaluationMerchantBlocked",
     "InsightsResourcesPaymentEvaluationMoneyMovementCard",
     "InsightsResourcesPaymentEvaluationMoneyMovementDetails",
+    "InsightsResourcesPaymentEvaluationNameVerification",
     "InsightsResourcesPaymentEvaluationOutcome",
     "InsightsResourcesPaymentEvaluationPaymentDetails",
     "InsightsResourcesPaymentEvaluationPaymentMethodDetails",
@@ -154,6 +162,7 @@ __all__ = [
 __getattr__, __dir__ = lazy_exports(
     __name__,
     {
+        "InsightsResourcesPaymentEvaluationAdditionalDetails": ".schemas.insights_resources_payment_evaluation_additional_details",
         "InsightsResourcesPaymentEvaluationAddress": ".schemas.insights_resources_payment_evaluation_address",
         "InsightsResourcesPaymentEvaluationBillingDetails": ".schemas.insights_resources_payment_evaluation_billing_details",
         "InsightsResourcesPaymentEvaluationClientDeviceMetadata": ".schemas.insights_resources_payment_evaluation_client_device_metadata",
@@ -164,6 +173,7 @@ __getattr__, __dir__ = lazy_exports(
         "InsightsResourcesPaymentEvaluationMerchantBlocked": ".schemas.insights_resources_payment_evaluation_merchant_blocked",
         "InsightsResourcesPaymentEvaluationMoneyMovementCard": ".schemas.insights_resources_payment_evaluation_money_movement_card",
         "InsightsResourcesPaymentEvaluationMoneyMovementDetails": ".schemas.insights_resources_payment_evaluation_money_movement_details",
+        "InsightsResourcesPaymentEvaluationNameVerification": ".schemas.insights_resources_payment_evaluation_name_verification",
         "InsightsResourcesPaymentEvaluationOutcome": ".schemas.insights_resources_payment_evaluation_outcome",
         "InsightsResourcesPaymentEvaluationPaymentDetails": ".schemas.insights_resources_payment_evaluation_payment_details",
         "InsightsResourcesPaymentEvaluationPaymentMethodDetails": ".schemas.insights_resources_payment_evaluation_payment_method_details",

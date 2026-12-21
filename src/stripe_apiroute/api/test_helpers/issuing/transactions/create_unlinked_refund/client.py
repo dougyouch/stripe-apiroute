@@ -33,5 +33,5 @@ class TestHelpersIssuingTransactionsCreateUnlinkedRefundSection(Section):
         *,
         body: dict[str, Any],
     ) -> dict[str, Any]:
-        """Create a test-mode unlinked refund"""
+        """Create an unlinked refund in a sandbox"""
         ...

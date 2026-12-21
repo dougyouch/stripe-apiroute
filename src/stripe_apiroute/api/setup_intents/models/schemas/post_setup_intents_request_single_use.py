@@ -15,7 +15,7 @@ class PostSetupIntentsRequestSingleUse(BaseModel):
 
     Single-use mandates are only valid for the following payment methods: `acss_debit`,
     `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`,
-    `sepa_debit`, and `us_bank_account`.
+    `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

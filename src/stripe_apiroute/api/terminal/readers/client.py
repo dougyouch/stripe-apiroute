@@ -28,6 +28,8 @@ class TerminalReadersSection(Section):
     def list(
         self,
         *,
+        deployment_details: Annotated[Any, Query("deployment_details")] = None,
+        device_deploy_group: Annotated[str | None, Query("device_deploy_group")] = None,
         device_type: Annotated[
             Literal[
                 "bbpos_chipper2x",
@@ -75,6 +77,8 @@ class TerminalReadersSection(Section):
     def list_all(
         self,
         *,
+        deployment_details: Annotated[Any, Query("deployment_details")] = None,
+        device_deploy_group: Annotated[str | None, Query("device_deploy_group")] = None,
         device_type: Annotated[
             Literal[
                 "bbpos_chipper2x",
@@ -189,7 +193,7 @@ class TerminalReadersSection(Section):
         reader: str,
         *,
         body: dict[str, Any],
-    ) -> dict[str, Any]:
+    ) -> Any:
         """Collect inputs using a Reader"""
         ...
 
@@ -204,7 +208,7 @@ class TerminalReadersSection(Section):
         reader: str,
         *,
         body: dict[str, Any],
-    ) -> dict[str, Any]:
+    ) -> Any:
         """Hand off a PaymentIntent to a Reader and collect card details"""
         ...
 
@@ -219,7 +223,7 @@ class TerminalReadersSection(Section):
         reader: str,
         *,
         body: dict[str, Any],
-    ) -> dict[str, Any]:
+    ) -> Any:
         """Confirm a PaymentIntent on the Reader"""
         ...
 
@@ -234,7 +238,7 @@ class TerminalReadersSection(Section):
         reader: str,
         *,
         body: dict[str, Any],
-    ) -> dict[str, Any]:
+    ) -> Any:
         """Hand-off a PaymentIntent to a Reader"""
         ...
 
@@ -249,7 +253,7 @@ class TerminalReadersSection(Section):
         reader: str,
         *,
         body: dict[str, Any],
-    ) -> dict[str, Any]:
+    ) -> Any:
         """Hand-off a SetupIntent to a Reader"""
         ...
 
@@ -264,7 +268,7 @@ class TerminalReadersSection(Section):
         reader: str,
         *,
         body: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
+    ) -> Any:
         """Refund a Charge or a PaymentIntent in-person"""
         ...
 
@@ -279,6 +283,6 @@ class TerminalReadersSection(Section):
         reader: str,
         *,
         body: dict[str, Any],
-    ) -> dict[str, Any]:
+    ) -> Any:
         """Set reader display"""
         ...

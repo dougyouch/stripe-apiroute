@@ -100,8 +100,8 @@ class PostAccountSessionsRequestComponents(BaseModel):
     # onboarding/) embedded component.
     account_onboarding: PostAccountSessionsRequestComponentsAccountOnboarding | None = None
 
-    # Configuration for the [balance report](/connect/supported-embedded-components/financial-
-    # reports#balance-report) embedded component.
+    # Configuration for the [balance report](/connect/supported-embedded-components/balance-
+    # report/) embedded component.
     balance_report: PostAccountSessionsRequestComponentsBalanceReport | None = None
 
     # Configuration for the [balances](/connect/supported-embedded-components/balances/)
@@ -148,8 +148,8 @@ class PostAccountSessionsRequestComponents(BaseModel):
     # details/) embedded component.
     payment_details: PostAccountSessionsRequestComponentsPaymentDetails | None = None
 
-    # Configuration for the [payment disputes](/connect/supported-embedded-components/payment-
-    # disputes/) embedded component.
+    # Configuration for the [payment disputes](/connect/supported-embedded-components/disputes-
+    # for-a-payment/) embedded component.
     payment_disputes: PostAccountSessionsRequestComponentsPaymentDisputes | None = None
 
     # Configuration for the [payment method settings](/connect/supported-embedded-
@@ -165,7 +165,7 @@ class PostAccountSessionsRequestComponents(BaseModel):
     payout_details: PostAccountSessionsRequestComponentsPayoutDetails | None = None
 
     # Configuration for the [payout reconciliation report](/connect/supported-embedded-
-    # components/financial-reports#payout-reconciliation-report) embedded component.
+    # components/payout-reconciliation-report/) embedded component.
     payout_reconciliation_report: (
         PostAccountSessionsRequestComponentsPayoutReconciliationReport | None
     ) = None

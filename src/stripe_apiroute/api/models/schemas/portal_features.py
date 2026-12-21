@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
+from .portal_browser_binding import PortalBrowserBinding
 from .portal_customer_update import PortalCustomerUpdate
 from .portal_invoice_list import PortalInvoiceList
 from .portal_payment_method_update import PortalPaymentMethodUpdate
@@ -18,6 +19,7 @@ __all__ = ["PortalFeatures"]
 
 class PortalFeatures(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+    browser_binding: PortalBrowserBinding | None = None
     customer_update: PortalCustomerUpdate
     invoice_history: PortalInvoiceList
     payment_method_update: PortalPaymentMethodUpdate

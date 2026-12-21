@@ -90,6 +90,7 @@ class PaymentMethodsModels(TypedClient):
             "upi",
             "us_bank_account",
             "wechat_pay",
+            "wero",
             "zip",
         ]
         | None = None,
@@ -175,6 +176,7 @@ class PaymentMethodsModels(TypedClient):
             "upi",
             "us_bank_account",
             "wechat_pay",
+            "wero",
             "zip",
         ]
         | None = None,

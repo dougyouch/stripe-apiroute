@@ -16,7 +16,7 @@ class PostTaxCalculationsRequestShippingCost(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # A positive integer in the [smallest currency
+    # A non-negative integer in the [smallest currency
     # unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If
     # `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated
     amount: int | None = None

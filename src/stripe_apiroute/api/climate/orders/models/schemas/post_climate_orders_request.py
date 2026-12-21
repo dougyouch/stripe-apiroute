@@ -14,7 +14,9 @@ __all__ = ["PostClimateOrdersRequest"]
 class PostClimateOrdersRequest(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # Requested amount of carbon removal units. Either this or `metric_tons` must be specified.
+    # Requested amount of carbon removal to purchase, in the order currency's smallest unit (for
+    # example, 1000 for 10.00 USD), including fees. Stripe orders the largest quantity that fits
+    # within this amount, so the order's total can differ from it slightly because of currency
     amount: int | None = None
 
     # Publicly sharable reference for the end beneficiary of carbon removal. Assumed to be the

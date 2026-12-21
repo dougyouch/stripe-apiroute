@@ -20,6 +20,9 @@ from .post_setup_intents_intent_confirm_request_payment_method_data import (
 from .post_setup_intents_intent_confirm_request_payment_method_options import (
     PostSetupIntentsIntentConfirmRequestPaymentMethodOptions,
 )
+from .post_setup_intents_intent_confirm_request_radar_options import (
+    PostSetupIntentsIntentConfirmRequestRadarOptions,
+)
 
 __all__ = ["PostSetupIntentsIntentConfirmRequest"]
 
@@ -161,6 +164,9 @@ class PostSetupIntentsIntentConfirmRequest(BaseModel):
 
     # Payment method-specific configuration for this SetupIntent.
     payment_method_options: PostSetupIntentsIntentConfirmRequestPaymentMethodOptions | None = None
+
+    # Options to configure Radar.
+    radar_options: PostSetupIntentsIntentConfirmRequestRadarOptions | None = None
 
     # The URL to redirect your customer back to after they authenticate on the payment method's
     # app or site. If you'd prefer to redirect to a mobile application, you can alternatively

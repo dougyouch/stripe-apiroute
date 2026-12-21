@@ -33,9 +33,7 @@ from .payment_links_resource_shipping_option import PaymentLinksResourceShipping
 from .payment_links_resource_subscription_data import PaymentLinksResourceSubscriptionData
 from .payment_links_resource_tax_id_collection import PaymentLinksResourceTaxIdCollection
 from .payment_links_resource_transfer_data import PaymentLinksResourceTransferData
-from .payment_pages_checkout_session_managed_payments import (
-    PaymentPagesCheckoutSessionManagedPayments,
-)
+from .smor_resource_managed_payments import SmorResourceManagedPayments
 
 __all__ = ["PaymentLink"]
 
@@ -105,14 +103,14 @@ class PaymentLink(BaseModel):
     # The line items representing what is being sold.
     line_items: PaymentLinkLineItems | None = None
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
 
     # Settings for Managed Payments for this Payment Link and resulting
     # [CheckoutSessions](/api/checkout/sessions/object),
     # [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and
-    managed_payments: PaymentPagesCheckoutSessionManagedPayments | None
+    managed_payments: SmorResourceManagedPayments | None
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an
     # object. This can be useful for storing additional information about the object in a
@@ -190,6 +188,7 @@ class PaymentLink(BaseModel):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
         ]

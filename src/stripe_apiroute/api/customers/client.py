@@ -243,6 +243,7 @@ class CustomersSection(Section):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
             | None,
@@ -327,6 +328,7 @@ class CustomersSection(Section):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ]
             | None,

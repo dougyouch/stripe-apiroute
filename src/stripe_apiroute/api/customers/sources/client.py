@@ -35,7 +35,7 @@ class CustomersSourcesSection(Section):
         object: Annotated[str | None, Query("object")] = None,
         starting_after: Annotated[str | None, Query("starting_after")] = None,
     ) -> dict[str, Any]:
-        """List sources for a specified customer."""
+        """List customer sources"""
         ...
 
     @route(
@@ -54,7 +54,7 @@ class CustomersSourcesSection(Section):
         object: Annotated[str | None, Query("object")] = None,
         starting_after: Annotated[str | None, Query("starting_after")] = None,
     ) -> Iterator[Any]:
-        """List sources for a specified customer.
+        """List customer sources
 
         Iterates the items of every page, requesting each page as iteration reaches it.
         """

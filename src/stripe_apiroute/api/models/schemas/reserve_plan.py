@@ -29,6 +29,11 @@ class ReservePlan(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
+    # The amount, in the smallest unit of the plan's currency, at or above which the plan pauses
+    # collection. Stripe compares the threshold with the amount in the plan's destination
+    # balance in that currency. The plan stays `active` and resumes collection when the balance
+    collection_threshold: int | None = None
+
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     created: int
 
@@ -50,8 +55,8 @@ class ReservePlan(BaseModel):
     # Unique identifier for the object.
     id: str
 
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode,
-    # the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`,
+    # including for objects in a sandbox.
     livemode: bool
     manual_release: ReservesReservePlansResourcesManualRelease | None = None
 

@@ -12,6 +12,8 @@ __all__ = ["Application"]
 
 
 class Application(BaseModel):
+    """A Connect platform application."""
+
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
     # Unique identifier for the object.

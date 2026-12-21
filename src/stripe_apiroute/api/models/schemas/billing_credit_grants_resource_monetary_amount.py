@@ -16,5 +16,5 @@ class BillingCreditGrantsResourceMonetaryAmount(BaseModel):
     # lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
     currency: str
 
-    # A positive integer representing the amount.
+    # A non-negative integer representing the amount.
     value: int

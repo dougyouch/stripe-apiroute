@@ -19,6 +19,8 @@ __all__ = ["PaymentIntentAmountDetailsLineItem"]
 
 
 class PaymentIntentAmountDetailsLineItem(BaseModel):
+    """A line item of a given PaymentIntent."""
+
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
     # The discount applied on this line item represented in the [smallest currency

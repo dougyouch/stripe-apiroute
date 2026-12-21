@@ -30,3 +30,6 @@ class PostTreasuryOutboundPaymentsRequestDestinationPaymentMethodDataUsBankAccou
 
     # Routing number of the bank account.
     routing_number: str | None = None
+
+    # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+    token: str | None = None

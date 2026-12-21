@@ -21,8 +21,9 @@ class PostInvoicesCreatePreviewRequestSubscriptionDetailsBillingCycleAnchor(Base
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # A timestamp to use as the subscription's billing cycle anchor. Only valid when `type` is
-    # `timestamp`.
+    # A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a
+    # new subscription, the timestamp must be in the future. For an existing subscription, the
+    # timestamp must be within one price interval of the current time. If the existing
     timestamp: int | None = None
 
     # Determines how the subscription's billing cycle anchor behaves for the invoice preview.

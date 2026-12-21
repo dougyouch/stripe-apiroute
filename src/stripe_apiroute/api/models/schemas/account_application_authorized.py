@@ -17,4 +17,6 @@ class AccountApplicationAuthorized(BaseModel):
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+
+    # A Connect platform application.
     object: Application

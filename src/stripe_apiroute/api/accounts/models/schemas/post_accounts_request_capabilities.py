@@ -206,6 +206,9 @@ from .post_accounts_request_capabilities_us_bank_account_ach_payments import (
 from .post_accounts_request_capabilities_us_bank_transfer_payments import (
     PostAccountsRequestCapabilitiesUsBankTransferPayments,
 )
+from .post_accounts_request_capabilities_vipps_payments import (
+    PostAccountsRequestCapabilitiesVippsPayments,
+)
 from .post_accounts_request_capabilities_wero_payments import (
     PostAccountsRequestCapabilitiesWeroPayments,
 )
@@ -444,6 +447,9 @@ class PostAccountsRequestCapabilities(BaseModel):
 
     # The us_bank_transfer_payments capability.
     us_bank_transfer_payments: PostAccountsRequestCapabilitiesUsBankTransferPayments | None = None
+
+    # The vipps_payments capability.
+    vipps_payments: PostAccountsRequestCapabilitiesVippsPayments | None = None
 
     # The wero_payments capability.
     wero_payments: PostAccountsRequestCapabilitiesWeroPayments | None = None

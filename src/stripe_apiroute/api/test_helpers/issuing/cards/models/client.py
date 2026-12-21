@@ -27,7 +27,7 @@ class TestHelpersIssuingCardsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingCardsCardShippingDeliverRequest | None = None,
     ) -> IssuingCard:
-        """Deliver a testmode card"""
+        """Deliver a card in a sandbox"""
         return self._call("deliver_card", "IssuingCard", card=card, body=body)
 
     def fail_card(
@@ -36,7 +36,7 @@ class TestHelpersIssuingCardsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingCardsCardShippingFailRequest | None = None,
     ) -> IssuingCard:
-        """Fail a testmode card"""
+        """Fail a card in a sandbox"""
         return self._call("fail_card", "IssuingCard", card=card, body=body)
 
     def return_card(
@@ -45,7 +45,7 @@ class TestHelpersIssuingCardsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingCardsCardShippingReturnRequest | None = None,
     ) -> IssuingCard:
-        """Return a testmode card"""
+        """Return a card in a sandbox"""
         return self._call("return_card", "IssuingCard", card=card, body=body)
 
     def ship_card(
@@ -54,7 +54,7 @@ class TestHelpersIssuingCardsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingCardsCardShippingShipRequest | None = None,
     ) -> IssuingCard:
-        """Ship a testmode card"""
+        """Ship a card in a sandbox"""
         return self._call("ship_card", "IssuingCard", card=card, body=body)
 
     def submit_card(
@@ -63,5 +63,5 @@ class TestHelpersIssuingCardsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingCardsCardShippingSubmitRequest | None = None,
     ) -> IssuingCard:
-        """Submit a testmode card"""
+        """Submit a card in a sandbox"""
         return self._call("submit_card", "IssuingCard", card=card, body=body)

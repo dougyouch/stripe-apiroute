@@ -282,6 +282,10 @@ class AccountCapabilities(BaseModel):
     # or whether the account can directly process US customer_balance charges.
     us_bank_transfer_payments: Literal["active", "inactive", "pending"] | None = None
 
+    # The status of the Vipps capability of the account, or whether the account can directly
+    # process Vipps payments.
+    vipps_payments: Literal["active", "inactive", "pending"] | None = None
+
     # The status of the Wero capability of the account, or whether the account can directly
     # process Wero payments.
     wero_payments: Literal["active", "inactive", "pending"] | None = None

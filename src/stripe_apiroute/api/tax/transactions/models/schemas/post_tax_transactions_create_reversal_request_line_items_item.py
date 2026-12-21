@@ -13,11 +13,13 @@ class PostTaxTransactionsCreateReversalRequestLineItemsItem(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
     # The amount to reverse, in the [smallest currency
-    # unit](https://docs.stripe.com/currencies#minor-units) in negative.
+    # unit](https://docs.stripe.com/currencies#minor-units), as a negative integer or zero. At
+    # least one of `amount` or `amount_tax` must be nonzero.
     amount: int
 
     # The amount of tax to reverse, in the [smallest currency
-    # unit](https://docs.stripe.com/currencies#minor-units) in negative.
+    # unit](https://docs.stripe.com/currencies#minor-units), as a negative integer or zero. At
+    # least one of `amount` or `amount_tax` must be nonzero.
     amount_tax: int
 
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an

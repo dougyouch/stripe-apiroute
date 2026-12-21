@@ -22,6 +22,6 @@ class ConnectEmbeddedInstantPayoutsPromotionFeatures(BaseModel):
     # due or change, like Custom accounts. The default value for this feature is `true`.
     external_account_collection: bool
 
-    # Whether to allow creation of instant payouts. The default value is `enabled` when Stripe
-    # is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+    # Whether to allow creation of instant payouts. Defaults to `true` when
+    # `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
     instant_payouts: bool

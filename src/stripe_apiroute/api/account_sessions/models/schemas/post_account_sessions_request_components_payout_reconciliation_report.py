@@ -13,7 +13,7 @@ __all__ = ["PostAccountSessionsRequestComponentsPayoutReconciliationReport"]
 
 class PostAccountSessionsRequestComponentsPayoutReconciliationReport(BaseModel):
     """Configuration for the [payout reconciliation report](/connect/supported-embedded-
-    components/financial-reports#payout-reconciliation-report) embedded component.
+    components/payout-reconciliation-report/) embedded component.
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

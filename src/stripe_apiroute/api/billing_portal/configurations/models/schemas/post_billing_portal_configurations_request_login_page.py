@@ -11,8 +11,8 @@ __all__ = ["PostBillingPortalConfigurationsRequestLoginPage"]
 
 class PostBillingPortalConfigurationsRequestLoginPage(BaseModel):
     """The hosted login page for this configuration. Learn more about the portal login page
-    in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-
-    customer-portal#share).
+    in our [integration docs](https://docs.stripe.com/customer-management/activate-no-
+    code-customer-portal#share).
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())

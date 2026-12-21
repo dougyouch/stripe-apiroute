@@ -26,7 +26,7 @@ class TestHelpersIssuingPersonalizationDesignsModels(TypedClient):
         body: PostTestHelpersIssuingPersonalizationDesignsPersonalizationDesignActivateRequest
         | None = None,
     ) -> IssuingPersonalizationDesign:
-        """Activate a testmode personalization design"""
+        """Activate a personalization design in a sandbox"""
         return self._call(
             "activate",
             "IssuingPersonalizationDesign",
@@ -41,7 +41,7 @@ class TestHelpersIssuingPersonalizationDesignsModels(TypedClient):
         body: PostTestHelpersIssuingPersonalizationDesignsPersonalizationDesignDeactivateRequest
         | None = None,
     ) -> IssuingPersonalizationDesign:
-        """Deactivate a testmode personalization design"""
+        """Deactivate a personalization design in a sandbox"""
         return self._call(
             "deactivate",
             "IssuingPersonalizationDesign",
@@ -55,7 +55,7 @@ class TestHelpersIssuingPersonalizationDesignsModels(TypedClient):
         *,
         body: PostTestHelpersIssuingPersonalizationDesignsPersonalizationDesignRejectRequest,
     ) -> IssuingPersonalizationDesign:
-        """Reject a testmode personalization design"""
+        """Reject a personalization design in a sandbox"""
         return self._call(
             "reject",
             "IssuingPersonalizationDesign",

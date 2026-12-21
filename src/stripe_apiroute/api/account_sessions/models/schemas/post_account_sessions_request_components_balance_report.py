@@ -12,8 +12,8 @@ __all__ = ["PostAccountSessionsRequestComponentsBalanceReport"]
 
 
 class PostAccountSessionsRequestComponentsBalanceReport(BaseModel):
-    """Configuration for the [balance report](/connect/supported-embedded-
-    components/financial-reports#balance-report) embedded component.
+    """Configuration for the [balance report](/connect/supported-embedded-components/balance-
+    report/) embedded component.
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
