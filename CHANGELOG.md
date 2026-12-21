@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0](https://github.com/dougyouch/stripe-apiroute/compare/v0.4.1...v0.5.0) (2026-12-21)
+
+### Features
+
+- feat(specs): update the client from Stripe's latest API spec (2daa26b)
+
 ## [0.4.1](https://github.com/dougyouch/stripe-apiroute/compare/v0.4.0...v0.4.1) (2026-12-15)
 
 ### Fixes
